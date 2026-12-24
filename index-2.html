@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#5b8def">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>English Words</title>
+<style>
+:root{--bg:#f1f5ff;--card:#fff;--pri:#5b8def;--pri2:#7c5cff;--good:#2fbf5b;--bad:#ff6b6b;--ink:#25304a;--mut:#7a859e;--line:#dfe6f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Helvetica Neue",Arial,sans-serif}
+body{padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;-webkit-user-select:none;user-select:none;touch-action:manipulation;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+h1{font-size:28px;margin:6px 0}
+h2{font-size:26px;margin:10px 0}
+.mut{color:var(--mut)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{background:var(--card);border-radius:14px;padding:10px 14px;font-weight:600;box-shadow:0 2px 6px #5b8def22}
+.ttl{font-weight:700;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 2px 6px #5b8def22}
+.hero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 16px #5b8def55}
+.hero .e{font-size:44px}.hero b{font-size:20px;display:block}.hero small{opacity:.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tt{background:var(--card);border-radius:20px;padding:14px 12px;text-align:left;box-shadow:0 2px 8px #5b8def22;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.tt .e{font-size:34px}.tt b{font-size:15px;line-height:1.2}.tt small{color:var(--mut)}
+.pb{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:auto}
+.pb i{display:block;height:100%;background:var(--good);border-radius:6px}
+.thead{text-align:center;margin:4px 0 14px}
+.big-emo{font-size:84px;line-height:1.1}
+.modes{display:flex;flex-direction:column;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:14px 16px;text-align:left;box-shadow:0 2px 8px #5b8def22}
+.mode .mi{font-size:34px}.mode span b{display:block;font-size:19px}.mode small{color:var(--mut)}
+details{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:14px;box-shadow:0 2px 8px #5b8def22}
+summary{font-weight:700;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row .em{width:34px;text-align:center;font-size:22px}.row b{flex:1}.row span{color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:4px 0 16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:10px;transition:width .3s}
+.q{display:flex;flex-direction:column;align-items:center;gap:14px}
+.prompt{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.word{font-size:40px;font-weight:800}
+.ru{font-size:30px;font-weight:800}
+.hint{color:var(--mut);font-weight:600}
+.spk{background:var(--card);border-radius:50%;width:56px;height:56px;font-size:26px;box-shadow:0 2px 8px #5b8def33}
+.spk.huge{width:110px;height:110px;font-size:52px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.opt{background:var(--card);border-radius:20px;min-height:76px;padding:10px;font-size:21px;font-weight:700;box-shadow:0 2px 8px #5b8def33;border:3px solid transparent}
+.opts.emo .opt{font-size:58px;min-height:110px}
+.opts.six{grid-template-columns:1fr 1fr 1fr;gap:10px}
+.opts.six .opt{font-size:44px;min-height:96px;padding:6px}
+.opt.good{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.lock{pointer-events:none}
+.next{width:100%;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:20px;padding:16px;font-size:20px;font-weight:800;box-shadow:0 6px 16px #5b8def55;margin-top:6px}
+.next.sec{background:var(--card);color:var(--ink);box-shadow:0 2px 8px #5b8def33}
+.slots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:64px}
+.slot{width:38px;height:54px;border-bottom:4px solid var(--pri);font-size:34px;font-weight:800;text-align:center;line-height:54px;text-transform:lowercase}
+.slot.f{color:var(--good)}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{width:56px;height:62px;background:var(--card);border-radius:16px;font-size:30px;font-weight:800;box-shadow:0 3px 8px #5b8def44}
+.tile.used{opacity:.2;pointer-events:none}
+.small{background:var(--card);border-radius:14px;padding:10px 16px;font-weight:700;box-shadow:0 2px 6px #5b8def22}
+.cwrap{perspective:900px;width:100%}
+.card{position:relative;height:300px;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--card);border-radius:26px;box-shadow:0 6px 18px #5b8def44;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px;text-align:center}
+.face.back{transform:rotateY(180deg);background:linear-gradient(135deg,#eaf0ff,#f3ecff)}
+.btns{display:flex;gap:12px;width:100%}
+.btns .next{margin:0;font-size:17px;padding:14px 8px}
+.btns .next.sec{color:var(--ink)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mb{background:var(--card);border-radius:16px;min-height:62px;padding:8px;font-size:18px;font-weight:700;box-shadow:0 2px 8px #5b8def33;border:3px solid transparent}
+.mb.sel{border-color:var(--pri)}
+.mb.done{background:var(--good);color:#fff;pointer-events:none;opacity:.7}
+.mb.wrong{background:var(--bad);color:#fff}
+.end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-top:10px}
+.earn{font-size:26px;font-weight:800}
+.msg{text-align:center;color:var(--mut);font-size:18px;padding:30px 10px}
+.foot{margin-top:20px;font-size:14px;color:var(--mut)}
+.foot button{color:var(--bad);font-weight:700;padding:10px 0}
+
+.hero.alt{background:linear-gradient(135deg,#ff9f43,#ff6b6b);box-shadow:0 6px 16px #ff6b6b55}
+.hl{color:var(--pri2);background:#e8e0ff;border-radius:6px;padding:0 3px}
+.bigl{font-size:96px;font-weight:800;line-height:1.1}
+.sec{margin:20px 0 8px;font-size:18px}
+.lab{font-size:26px;font-weight:800;color:var(--pri2);line-height:1.2}
+.opts.snd .opt{font-size:30px;min-height:90px}
+.alpha{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.al{background:var(--card);border-radius:16px;padding:12px 4px;font-size:28px;font-weight:800;box-shadow:0 2px 8px #5b8def33}
+.apanel{min-height:230px;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 2px 8px #5b8def33;margin-bottom:14px;width:100%}
+
+input{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px}
+.inp{width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--pri)}
+.emopick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.eb{font-size:30px;background:var(--card);border-radius:14px;padding:8px 10px;border:3px solid transparent;box-shadow:0 2px 6px #5b8def22}
+.eb.sel{border-color:var(--pri)}
+.prow{display:flex;align-items:center}
+.prow .row{flex:1}
+.del{font-size:20px;padding:10px}
+
+.chipgrid{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cp{background:var(--card);border-radius:12px;padding:10px 14px;min-width:48px;font-size:20px;font-weight:800;border:3px solid transparent;box-shadow:0 2px 6px #5b8def22}
+.cp.on{background:var(--pri);color:#fff}
+.cust{display:inline-flex;align-items:center;gap:2px}
+.cx{font-size:20px;color:var(--bad);padding:6px;font-weight:800}
+.addrow{display:flex;gap:8px;margin-top:10px;align-items:center}
+.addrow .inp{flex:1;width:auto}
+
+.word.long{font-size:24px;line-height:1.25}
+.ru.long{font-size:22px;line-height:1.25}
+.opt,.mb{line-height:1.2;word-break:break-word}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// DATA-START
+const EMO={
+'hello':'👋','boy':'👦','girl':'👧','baby':'👶','family':'👨‍👩‍👧','mother':'👩','mum':'👩','father':'👨','dad':'👨','grandmother':'👵','grandma':'👵','grandfather':'👴','grandpa':'👴',
+'one':'1️⃣','two':'2️⃣','three':'3️⃣','four':'4️⃣','five':'5️⃣','six':'6️⃣','seven':'7️⃣','eight':'8️⃣','nine':'9️⃣','ten':'🔟',
+'red':'🟥','blue':'🟦','green':'🟩','yellow':'🟨','pink':'🌸','purple':'🟪','black':'⬛','white':'⬜','brown':'🟫','gold':'🥇','silver':'🥈',
+'school':'🏫','teacher':'🧑‍🏫','book':'📖','notebook':'📓','pen':'🖊️','pencil':'✏️','ruler':'📏','schoolbag':'🎒','chair':'🪑','scissors':'✂️',
+'ball':'⚽','doll':'🪆','teddy bear':'🧸','car':'🚗','robot':'🤖','kite':'🪁','plane':'✈️','boat':'⛵','bike':'🚲','puzzle':'🧩','computer':'💻','blocks':'🧱','yo-yo':'🪀',
+'house':'🏠','bathroom':'🛁','kitchen':'🍳','bed':'🛏️','sofa':'🛋️','lamp':'💡','door':'🚪','window':'🪟',
+'dog':'🐶','cat':'🐱','rabbit':'🐰','hamster':'🐹','fish':'🐟','bird':'🐦','parrot':'🦜','horse':'🐴','cow':'🐮','sheep':'🐑','goat':'🐐','duck':'🦆','mouse':'🐭','goldfish':'🐠',
+'lion':'🦁','tiger':'🐯','elephant':'🐘','monkey':'🐵','giraffe':'🦒','zebra':'🦓','bear':'🐻','fox':'🦊','wolf':'🐺','crocodile':'🐊','snake':'🐍','hippo':'🦛','penguin':'🐧','dolphin':'🐬','kangaroo':'🦘',
+'face':'🙂','eye':'👁️','ear':'👂','nose':'👃','mouth':'👄','teeth':'🦷','arm':'💪','hand':'✋','finger':'☝️','leg':'🦵','foot':'🦶',
+'t-shirt':'👕','shirt':'👔','jeans':'👖','shorts':'🩳','dress':'👗','coat':'🧥','socks':'🧦','shoes':'👟','boots':'🥾','hat':'🎩',
+'apple':'🍎','banana':'🍌','lemon':'🍋','pear':'🍐','peach':'🍑','grape':'🍇','strawberry':'🍓','cherry':'🍒','watermelon':'🍉','carrot':'🥕','potato':'🥔','tomato':'🍅','cucumber':'🥒','onion':'🧅',
+'food':'🍽️','bread':'🍞','cheese':'🧀','butter':'🧈','egg':'🥚','milk':'🥛','water':'💧','juice':'🧃','tea':'🍵','cake':'🍰','biscuit':'🍪','chocolate':'🍫','ice cream':'🍦','sandwich':'🥪','chicken':'🍗',
+'run':'🏃','walk':'🚶','swim':'🏊','climb':'🧗','dance':'💃','sing':'🎤','play':'🎮','read':'📚','write':'✍️','draw':'🎨','eat':'🍴','drink':'🥤','sleep':'😴',
+'happy':'😀','sad':'😢','funny':'🤪','good':'👍','bad':'👎','hot':'🔥','cold':'🥶','new':'🆕',
+'bus':'🚌','train':'🚂','bicycle':'🚲','motorbike':'🏍️','ship':'🚢','helicopter':'🚁','lorry':'🚚','taxi':'🚕','van':'🚐','underground':'🚇','scooter':'🛴','tram':'🚊',
+'sun':'☀️','moon':'🌙','star':'⭐','cloud':'☁️','rain':'🌧️','snow':'❄️','wind':'💨','tree':'🌳','flower':'🌷','grass':'🌿','forest':'🌲','river':'🏞️','sea':'🌊','beach':'🏖️',
+'shop':'🏪','supermarket':'🛒','garden':'🌻','farm':'🚜','hospital':'🏥','restaurant':'🧑‍🍳','cinema':'🎬','library':'🏛️','street':'🛣️','city':'🏙️','village':'🏘️',
+'up':'⬆️','down':'⬇️','left':'⬅️','right':'➡️','morning':'🌅','evening':'🌆',
+'angry':'😠','scared':'😨','sleepy':'😪','tired':'😩',
+'hen':'🐔','rooster':'🐓','chick':'🐥','turkey':'🦃','piglet':'🐷',
+'gorilla':'🦍','polar bear':'🐻‍❄️','deer':'🦌','squirrel':'🐿️','hedgehog':'🦔','koala':'🐨','panda':'🐼','camel':'🐪','rhino':'🦏',
+'eagle':'🦅','flamingo':'🦩','peacock':'🦚','swan':'🦢','pigeon':'🕊️',
+'butterfly':'🦋','bee':'🐝','ant':'🐜','ladybird / ladybug':'🐞','mosquito':'🦟','caterpillar':'🐛','beetle':'🪲','spider':'🕷️','snail':'🐌','worm':'🪱',
+'whale':'🐳','shark':'🦈','octopus':'🐙','crab':'🦀','seal':'🦭','sea turtle':'🐢','lobster':'🦞','paw':'🐾','feathers':'🪶'
+};
+Object.assign(EMO,{'spring':'🌸','summer':'🌞','autumn':'🍂','winter':'⛄','season':'📆','sunny':'🌤️','rainy':'☔','snowy':'🌨️','windy':'🌬️','mountain':'⛰️','island':'🏝️','rainbow':'🌈','stone':'🪨','sand':'🏜️','hungry':'🤤','go for a walk':'🚶','comb':'💇','feed':'🍼','wash':'🧼','wake up':'⏰','cook':'🧑‍🍳','look':'👀','listen':'👂','give':'🤲'});
+const EMO2={'orange|Апельсин':'🍊','orange|Оранжевый':'🟧','fly|муха':'🪰'};
+const RAW=[
+["t1","👋","Приветствия и люди","Hello=Привет|Hi=Привет|Goodbye=До свидания|Bye=Пока|Good morning=Доброе утро|Good afternoon=Добрый день|Good evening=Добрый вечер|Good night=Спокойной ночи|Please=Пожалуйста|Thank you=Спасибо|Sorry=Извини|Yes=Да|No=Нет|Boy=Мальчик|Girl=Девочка"],
+["t2","👨‍👩‍👧","Семья","Family=Семья|Mother=Мама|Mum=Мама|Father=Папа|Dad=Папа|Sister=Сестра|Brother=Брат|Baby=Малыш|Grandmother=Бабушка|Grandfather=Дедушка|Grandma=Бабушка|Grandpa=Дедушка|Parents=Родители|Aunt=Тётя|Uncle=Дядя"],
+["t3","🔢","Числа","One=Один|Two=Два|Three=Три|Four=Четыре|Five=Пять|Six=Шесть|Seven=Семь|Eight=Восемь|Nine=Девять|Ten=Десять|Eleven=Одиннадцать|Twelve=Двенадцать|Thirteen=Тринадцать|Fourteen=Четырнадцать|Fifteen=Пятнадцать"],
+["t4","🎨","Цвета","Red=Красный|Blue=Синий|Light blue=Голубой|Dark blue=Тёмно-синий|Green=Зелёный|Yellow=Жёлтый|Orange=Оранжевый|Pink=Розовый|Purple=Фиолетовый|Black=Чёрный|White=Белый|Brown=Коричневый|Grey=Серый|Gold=Золотой|Silver=Серебряный"],
+["t5","🎒","Школа","School=Школа|Classroom=Класс|Teacher=Учитель|Pupil=Ученик|Book=Книга|Notebook=Тетрадь|Pen=Ручка|Pencil=Карандаш|Pencil case=Пенал|Rubber=Ластик|Ruler=Линейка|Schoolbag=Школьный рюкзак|Desk=Парта|Chair=Стул|Scissors=Ножницы"],
+["t6","🧸","Игрушки","Toy=Игрушка|Ball=Мяч|Doll=Кукла|Teddy bear=Плюшевый мишка|Car=Машинка|Train=Поезд|Robot=Робот|Kite=Воздушный змей|Plane=Самолётик|Boat=Лодка|Bike=Велосипед|Puzzle=Пазл|Computer=Компьютер|Blocks=Кубики|Yo-yo=Йо-йо"],
+["t7","🏠","Дом и мебель","House=Дом|Home=Дом|Bedroom=Спальня|Bathroom=Ванная|Kitchen=Кухня|Living room=Гостиная|Dining room=Столовая|Hall=Прихожая|Bed=Кровать|Sofa=Диван|Table=Стол|Lamp=Лампа|Door=Дверь|Window=Окно|Cupboard=Шкаф"],
+["t8","🐶","Домашние животные и ферма","Dog=Собака|Cat=Кошка|Puppy=Щенок|Kitten=Котёнок|Rabbit=Кролик|Hamster=Хомяк|Guinea pig=Морская свинка|Fish=Рыба|Bird=Птица|Parrot=Попугай|Horse=Лошадь|Cow=Корова|Sheep=Овца|Goat=Коза|Duck=Утка"],
+["t9","🦁","Дикие животные","Lion=Лев|Tiger=Тигр|Elephant=Слон|Monkey=Обезьяна|Giraffe=Жираф|Zebra=Зебра|Bear=Медведь|Fox=Лиса|Wolf=Волк|Crocodile=Крокодил|Snake=Змея|Hippo=Бегемот|Penguin=Пингвин|Dolphin=Дельфин|Kangaroo=Кенгуру"],
+["t10","🧍","Тело и лицо","Head=Голова|Face=Лицо|Hair=Волосы|Eye=Глаз|Ear=Ухо|Nose=Нос|Mouth=Рот|Teeth=Зубы|Neck=Шея|Shoulder=Плечо|Arm=Рука|Hand=Кисть руки|Finger=Палец руки|Leg=Нога|Foot=Ступня"],
+["t11","👕","Одежда","Clothes=Одежда|T-shirt=Футболка|Shirt=Рубашка|Trousers=Брюки|Jeans=Джинсы|Shorts=Шорты|Skirt=Юбка|Dress=Платье|Jacket=Куртка|Coat=Пальто|Sweater=Свитер|Socks=Носки|Shoes=Туфли / обувь|Boots=Сапоги|Hat=Шляпа"],
+["t12","🍎","Фрукты и овощи","Apple=Яблоко|Banana=Банан|Orange=Апельсин|Lemon=Лимон|Pear=Груша|Peach=Персик|Grape=Виноград|Strawberry=Клубника|Cherry=Вишня|Watermelon=Арбуз|Carrot=Морковь|Potato=Картофель|Tomato=Помидор|Cucumber=Огурец|Onion=Лук"],
+["t13","🍞","Еда и напитки","Food=Еда|Bread=Хлеб|Cheese=Сыр|Butter=Масло|Egg=Яйцо|Milk=Молоко|Water=Вода|Juice=Сок|Tea=Чай|Cake=Торт|Biscuit=Печенье|Chocolate=Шоколад|Ice cream=Мороженое|Sandwich=Бутерброд|Chicken=Курица"],
+["t14","🏃","Действия","Run=Бегать|Walk=Ходить|Jump=Прыгать|Swim=Плавать|Fly=Летать|Climb=Лазать|Dance=Танцевать|Sing=Петь|Play=Играть|Read=Читать|Write=Писать|Draw=Рисовать|Eat=Есть|Drink=Пить|Sleep=Спать"],
+["t15","😀","Прилагательные","Big=Большой|Small=Маленький|Long=Длинный|Short=Короткий|Tall=Высокий|Happy=Счастливый|Sad=Грустный|Funny=Забавный|Beautiful=Красивый|Ugly=Некрасивый|Good=Хороший|Bad=Плохой|Hot=Горячий|Cold=Холодный|New=Новый"],
+["t16","🚌","Транспорт","Car=Машина|Bus=Автобус|Train=Поезд|Plane=Самолёт|Bicycle=Велосипед|Motorbike=Мотоцикл|Boat=Лодка|Ship=Корабль|Helicopter=Вертолёт|Lorry=Грузовик|Taxi=Такси|Van=Фургон|Underground=Метро|Scooter=Самокат|Tram=Трамвай"],
+["t17","🌳","Природа и погода","Sun=Солнце|Moon=Луна|Star=Звезда|Sky=Небо|Cloud=Облако|Rain=Дождь|Snow=Снег|Wind=Ветер|Tree=Дерево|Flower=Цветок|Grass=Трава|Forest=Лес|River=Река|Sea=Море|Beach=Пляж"],
+["t18","🏙️","Места","Park=Парк|School=Школа|Shop=Магазин|Supermarket=Супермаркет|Zoo=Зоопарк|Playground=Детская площадка|Garden=Сад|Farm=Ферма|Hospital=Больница|Restaurant=Ресторан|Cinema=Кинотеатр|Library=Библиотека|Street=Улица|City=Город|Village=Деревня"],
+["t19","📍","Положение и направления","In=Внутри|On=На|Under=Под|Next to=Рядом с|Behind=Позади|In front of=Перед|Between=Между|Near=Близко|Far=Далеко|Up=Вверх|Down=Вниз|Left=Налево / левый|Right=Направо / правый|Here=Здесь|There=Там"],
+["t20","📅","Повседневные слова и дни недели","Day=День|Night=Ночь|Morning=Утро|Afternoon=День (после полудня)|Evening=Вечер|Today=Сегодня|Tomorrow=Завтра|Yesterday=Вчера|Monday=Понедельник|Tuesday=Вторник|Wednesday=Среда|Thursday=Четверг|Friday=Пятница|Saturday=Суббота|Sunday=Воскресенье"],
+["t21","⭐","Дополнительная лексика","Hungry=Голодный|Thirsty=Хочет пить|Tired=Уставший|Sleepy=Сонный|Angry=Сердитый / злой|Scared=Испуганный|Strong=Сильный|Weak=Слабый|Fast=Быстрый|Slow=Медленный|Clean=Чистый|Dirty=Грязный|Open=Открытый|Closed=Закрытый|Easy=Лёгкий|Difficult=Трудный|First=Первый|Last=Последний|Every=Каждый|Favourite=Любимый"],
+["t22","🐭","Питомцы (ещё)","mouse=мышь|goldfish=золотая рыбка|tortoise=сухопутная черепаха|budgie=волнистый попугай"],
+["t23","🐔","Животные фермы (ещё)","calf=телёнок|pony=пони|lamb=ягнёнок|piglet=поросёнок|hen=курица-наседка|rooster=петух|chick=цыплёнок|goose=гусь|donkey=осёл|turkey=индюк"],
+["t24","🐼","Дикие животные (ещё)","ape=человекообразная обезьяна|gorilla=горилла|polar bear=белый медведь|deer=олень|squirrel=белка|hedgehog=ёж|koala=коала|panda=панда|camel=верблюд|rhino=носорог|wolverine=росомаха|moose=лось|wapiti=вапити (американский олень)"],
+["t25","🦅","Птицы","falcon=сокол|sparrow=воробей|eagle=орёл|flamingo=фламинго|peacock=павлин|swan=лебедь|woodpecker=дятел|crow=ворона|pigeon=голубь|seagull=чайка"],
+["t26","🦋","Насекомые","insect=насекомое|butterfly=бабочка|bee=пчела|bumblebee=шмель|wasp=оса|ant=муравей|ladybird / ladybug=божья коровка|mosquito=комар|fly=муха|dragonfly=стрекоза|grasshopper=кузнечик|cricket=сверчок|caterpillar=гусеница|beetle=жук|spider=паук|snail=улитка|worm=червяк|slug=слизень"],
+["t27","🐙","Морские животные","whale=кит|shark=акула|octopus=осьминог|crab=краб|starfish=морская звезда|jellyfish=медуза|seahorse=морской конёк|seal=тюлень|sea turtle=морская черепаха|lobster=омар"],
+["t28","🐾","Части тела и описания животных","tail=хвост|wing=крыло|paw=лапа|claw=коготь|fur=мех|feathers=перья|beak=клюв|horn=рог|whiskers=усы|wild=дикий|domestic=домашний|dangerous=опасный|friendly=дружелюбный"],
+["t29","🍂","Времена года и погода","Season=Время года|Spring=Весна|Summer=Лето|Autumn=Осень|Winter=Зима|Warm=Тёплый|Cool=Прохладный|Sunny=Солнечно|Rainy=Дождливо|Snowy=Снежно|Windy=Ветрено|Cloudy=Облачно|Foggy=Туманно"],
+["t30","⛰️","Природа (ещё)","Mountain=Гора|Hill=Холм|Lake=Озеро|Island=Остров|Rainbow=Радуга|Stone=Камень|Sand=Песок|Field=Поле|Rock=Скала"],
+["t31","🦶","Тело (ещё)","Toes=Пальцы ног|Toe=Палец ноги|Knee=Колено|Elbow=Локоть|Back=Спина|Tummy=Живот|Chin=Подбородок|Cheek=Щека|Thumb=Большой палец руки|Heel=Пятка"],
+["t32","🧼","Повседневные действия","Go for a walk=Гулять|Comb=Расчёсывать|Brush=Чистить щёткой|Feed=Кормить|Wash=Мыть|Wake up=Просыпаться|Get up=Вставать|Cook=Готовить|Help=Помогать|Give=Давать|Take=Брать|Look=Смотреть|Listen=Слушать|Wait=Ждать|Wear=Носить (одежду)|Like=Любить / нравиться|Want=Хотеть|Have=Иметь|Can=Уметь / мочь|See=Видеть"],
+["t33","❓","Вопросительные слова","What=Что / какой|Who=Кто|Where=Где / куда|When=Когда|Why=Почему|How=Как|Which=Который|Whose=Чей|How many=Сколько (можно посчитать)|How much=Сколько (нельзя посчитать)|How old=Сколько лет"],
+["t34","🙋","Знакомство: расскажи о себе","Hello! My name is ...=Привет! Меня зовут ...|I am seven years old.=Мне семь лет.|I am from Russia.=Я из России.|I live in a flat.=Я живу в квартире.|I live in a house.=Я живу в доме.|I go to school.=Я хожу в школу.|I am in the first grade.=Я учусь в первом классе.|I have a family.=У меня есть семья.|I like to draw.=Я люблю рисовать.|My favourite colour is blue.=Мой любимый цвет синий.|My favourite animal is a dog.=Моё любимое животное собака.|Nice to meet you.=Приятно познакомиться.|Nice to meet you too.=Мне тоже приятно познакомиться.|Goodbye! See you.=До свидания! Увидимся.","p"],
+["t35","💬","Основные вопросы","What is your name?=Как тебя зовут?|How old are you?=Сколько тебе лет?|Where are you from?=Откуда ты?|Where do you live?=Где ты живёшь?|How are you?=Как дела?|I am fine, thank you.=У меня всё хорошо, спасибо.|What is this?=Что это?|Who is this?=Кто это?|Where is the cat?=Где кошка?|What colour is it?=Какого это цвета?|What do you like?=Что тебе нравится?|What is your favourite colour?=Какой твой любимый цвет?|How many apples?=Сколько яблок?|Can I have some water?=Можно мне воды?","p"],
+["t36","🟰","Глагол to be (быть)","I am a pupil.=Я ученик.|You are my friend.=Ты мой друг.|He is tall.=Он высокий.|She is happy.=Она счастлива.|It is a cat.=Это кошка.|We are in the park.=Мы в парке.|They are at school.=Они в школе.|I am not sad.=Я не грустный.|He is not at home.=Его нет дома.|Is he a teacher?=Он учитель?|Are you hungry?=Ты голоден?|Yes, I am.=Да, это так.|No, I am not.=Нет, это не так.|I'm happy.=Я счастлив.|She's tall.=Она высокая.|They're friends.=Они друзья.|It's red.=Он красный.","p"],
+["t37","🤲","Глагол to have (have got)","I have a dog.=У меня есть собака.|I have got a cat.=У меня есть кошка.|You have got a ball.=У тебя есть мяч.|He has got a bike.=У него есть велосипед.|She has got a doll.=У неё есть кукла.|It has got a tail.=У него есть хвост.|We have got a car.=У нас есть машина.|They have got a house.=У них есть дом.|I have not got a brother.=У меня нет брата.|Have you got a pen?=У тебя есть ручка?|Yes, I have.=Да, есть.|No, I have not.=Нет, нет.|Has she got a sister?=У неё есть сестра?","p"],
+["t38","💪","Глагол can (уметь)","I can swim.=Я умею плавать.|He can run fast.=Он умеет быстро бегать.|She can sing.=Она умеет петь.|A bird can fly.=Птица умеет летать.|I cannot fly.=Я не умею летать.|Can you jump?=Ты умеешь прыгать?|Yes, I can.=Да, умею.|No, I cannot.=Нет, не умею.|Can you help me?=Ты можешь мне помочь?","p"],
+["t39","❤️","Нравится и хочу (like, want)","I like apples.=Я люблю яблоки.|I do not like fish.=Я не люблю рыбу.|Do you like cats?=Тебе нравятся кошки?|Yes, I do.=Да, нравятся.|No, I do not.=Нет, не нравятся.|I love my mum.=Я люблю свою маму.|I want water.=Я хочу воды.|I want to play.=Я хочу играть.|He likes ice cream.=Ему нравится мороженое.|She wants a doll.=Она хочет куклу.|Do you want tea?=Ты хочешь чай?","p"],
+["t40","📌","There is / There are","There is a cat on the sofa.=На диване есть кошка.|There are two dogs.=Там две собаки.|There is a book on the table.=На столе есть книга.|There are three apples.=Там три яблока.|Is there a lamp?=Там есть лампа?|Yes, there is.=Да, есть.|No, there is not.=Нет, нет.|Are there any toys?=Там есть игрушки?","p"],
+["t41","📣","Команды","Sit down!=Садись!|Stand up!=Встань!|Open your book!=Открой книгу!|Close the door!=Закрой дверь!|Look at me!=Посмотри на меня!|Listen!=Слушай!|Be quiet!=Тише!|Come here!=Иди сюда!|Wash your hands!=Помой руки!|Please help me.=Пожалуйста, помоги мне.|Do not run!=Не беги!|Let us play!=Давай играть!","p"],
+["t42","✅","Ответы и вежливые слова","Yes=Да|No=Нет|Correct=Правильно|Excellent=Отлично|Try again=Попробуй ещё|Well done=Молодец|Great job=Отличная работа|Of course=Конечно|Maybe=Может быть|I do not know.=Я не знаю.|Yes, please.=Да, пожалуйста.|No, thank you.=Нет, спасибо.|Excuse me=Извините|Pardon?=Простите? / Что?","p"]
+];
+// DATA-END
+
+const ALL=[];const byKey=new Map();
+function mk(en,ru){en=en.trim();ru=ru.trim();en=en.charAt(0).toUpperCase()+en.slice(1);const key=en.toLowerCase()+'|'+ru;let w=byKey.get(key);if(!w){const lo=en.toLowerCase();w={en:en,ru:ru,key:key,emo:EMO2[key]||EMO[lo]||'',say:en.split('/')[0].trim()};byKey.set(key,w);ALL.push(w)}return w}
+function mkp(en,ru){en=en.trim();ru=ru.trim();en=en.charAt(0).toUpperCase()+en.slice(1);return{en:en,ru:ru,key:'p|'+en.toLowerCase()+'|'+ru,emo:'',say:en.replace(/\.\.\./g,'').trim()}}
+const TOPICS=RAW.map(function(r){const f=r[4]==='p'?mkp:mk;return{id:r[0],emo:r[1],name:r[2],phrase:r[4]==='p',words:r[3].split('|').map(function(p){const i=p.indexOf('=');return f(p.slice(0,i),p.slice(i+1))})}});
+const ALLTOPIC={id:'all',emo:'🌈',name:'Все слова вместе',words:ALL};
+
+// PH-START
+const LET=[['A','ay','Apple','🍎'],['B','bee','Ball','⚽'],['C','see','Cat','🐱'],['D','dee','Dog','🐶'],['E','ee','Egg','🥚'],['F','ef','Fish','🐟'],['G','jee','Girl','👧'],['H','aitch','Hat','🎩'],['I','eye','Ice cream','🍦'],['J','jay','Juice','🧃'],['K','kay','Kite','🪁'],['L','el','Lion','🦁'],['M','em','Monkey','🐵'],['N','en','Nose','👃'],['O','oh','Orange','🍊'],['P','pee','Pig','🐷'],['Q','cue','Queen','👸'],['R','are','Rabbit','🐰'],['S','ess','Sun','☀️'],['T','tee','Tiger','🐯'],['U','you','Umbrella','☂️'],['V','vee','Van','🚐'],['W','double you','Water','💧'],['X','ex','Fox','🦊'],['Y','why','Yo-yo','🪀'],['Z','zed','Zebra','🦓']];
+const V='[b-df-hj-np-tv-z]';
+const SND=[
+['sh','sh','sh',[['ship','🚢'],['fish','🐟'],['sheep','🐑'],['shoes','👟'],['shop','🏪'],['shark','🦈']]],
+['ch','ch','ch',[['chair','🪑'],['cheese','🧀'],['cherry','🍒'],['chicken','🍗'],['chick','🐥'],['chocolate','🍫']]],
+['th','th','th',[['three','3️⃣'],['teeth','🦷'],['mouth','👄'],['bath','🛁'],['thumb','👍']]],
+['ck','ck','ck',[['duck','🦆'],['sock','🧦'],['clock','🕐'],['rock','🪨'],['black','⬛']]],
+['ng','ng','ng',[['ring','💍'],['king','🤴'],['sing','🎤'],['song','🎵']]],
+['wh','wh','wh',[['whale','🐳'],['white','⬜'],['wheel','🛞']]],
+['ee','ee','ee',[['tree','🌳'],['bee','🐝'],['sheep','🐑'],['three','3️⃣'],['green','🟩'],['feet','🦶']]],
+['ea','ea','ea',[['tea','🍵'],['sea','🌊'],['leaf','🍃'],['beach','🏖️'],['peach','🍑'],['eat','🍴']]],
+['oo','oo','oo',[['moon','🌙'],['spoon','🥄'],['balloon','🎈'],['boot','🥾']]],
+['ai','ai / ay','ai|ay',[['rain','🌧️'],['train','🚂'],['snail','🐌'],['paint','🎨'],['play','🎮']]],
+['ar','ar','ar',[['car','🚗'],['star','⭐'],['farm','🚜'],['shark','🦈'],['arm','💪']]],
+['or','or','or',[['horse','🐴'],['corn','🌽'],['fork','🍴'],['storm','🌩️']]],
+['er','er / ir / ur','er|ir|ur',[['bird','🐦'],['girl','👧'],['shirt','👔'],['nurse','🧑‍⚕️'],['turtle','🐢']]],
+['ou','ou / ow','ou|ow',[['mouse','🐭'],['house','🏠'],['cow','🐮'],['owl','🦉'],['crown','👑'],['clown','🤡']]],
+['oi','oi / oy','oi|oy',[['coin','🪙'],['boy','👦'],['toy','🧸'],['oil','🛢️']]],
+['igh','igh','igh',[['light','💡'],['night','🌃'],['right','➡️']]],
+['ae','a_e','a'+V+'e',[['cake','🍰'],['snake','🐍'],['plane','✈️'],['lake','🏞️']]],
+['ie','i_e','i'+V+'e',[['kite','🪁'],['bike','🚲'],['five','5️⃣'],['nine','9️⃣']]],
+['oe','o_e','o'+V+'e',[['nose','👃'],['home','🏡'],['bone','🦴'],['rose','🌹']]]
+];
+const SOUNDS=SND.map(function(r){const sd={id:r[0],label:r[1],re:r[2],words:[]};sd.words=r[3].map(function(p){return{key:'P|'+p[0]+'|'+r[0],en:p[0],say:p[0],emo:p[1],ru:'',sd:sd}});return sd});
+const ALLPH=[].concat.apply([],SOUNDS.map(function(x){return x.words}));
+const ALLSND={id:'all',label:'Все звуки',words:ALLPH};
+const LETTERS=LET.map(function(r){return{key:'L|'+r[0],L:r[0],l:r[0].toLowerCase(),en:r[0],say:r[1],ru:'',emo:'',ex:r[2],exEmo:r[3]}});
+// PH-END
+
+// RD-START
+const RB="bat|🦇|летучая мышь,bag|👜|сумка,box|📦|коробка,bun|🥐|булочка,cap|🧢|кепка,cup|☕|чашка,jam|🍓|варенье,jet|🛩️|реактивный самолёт,kid|🧒|ребёнок,map|🗺️|карта,net|🥅|сетка,nut|🥜|орех,pan|🍳|сковорода,pig|🐷|свинья,pin|📌|булавка,pot|🍲|кастрюля,rat|🐀|крыса,web|🕸️|паутина,zip|🤐|молния (застёжка),sit|🪑|сидеть,dig|⛏️|копать,lip|👄|губа,log|🪵|бревно,tin|🥫|консервная банка,wet|💦|мокрый,win|🏆|побеждать,ham|🍖|ветчина,hut|🛖|хижина,mad|😡|сердитый,nap|😴|дремать,tap|🚰|кран,rod|🎣|удочка,bug|🐛|жучок,elf|🧝|эльф,ink|🖋️|чернила,ox|🐂|бык,art|🎨|искусство,axe|🪓|топор,gem|💎|драгоценный камень,gift|🎁|подарок,tent|⛺|палатка,frog|🐸|лягушка,drum|🥁|барабан,flag|🚩|флаг,stop|🛑|стоп,clap|👏|хлопать,plug|🔌|вилка (электрическая),step|👣|шаг,hop|🐇|прыгать,yam|🍠|батат,jug|🏺|кувшин".split(',').map(function(r){const a=r.split('|');return{key:'R|'+a[0],en:a[0],ru:a[2],emo:a[1],say:a[0]}});
+const POOL=[],seenR=new Set();
+function addPool(w){const k=w.en.toLowerCase();if(!/^[a-z]{2,12}$/.test(k)||seenR.has(k))return;seenR.add(k);POOL.push(w)}
+ALL.forEach(addPool);RB.forEach(addPool);ALLPH.forEach(addPool);
+const POOLEMO=POOL.filter(function(w){return !!w.emo});
+const GLOBAL_MULTI=['sh','ch','th','ck','ng','wh','qu','ee','ea','oo','ai','ay','ar','or','er','ir','ur','ou','ow','oi','oy','igh','oa','ie','au','aw','ew','ue','ui','ey','ph','kn','wr','gh'];
+const IRREG=['onion','pigeon','tomato','potato','open','mother','brother','love','some','come','done','none','the','was','are','one','once','two','who','what','have','give','live','said','says','eye','eyes','busy','people','friend','country'];
+function decodable(word,sel){
+  const w=word.toLowerCase();if(!/^[a-z]{2,12}$/.test(w)||IRREG.indexOf(w)>=0)return false;
+  for(const g of GLOBAL_MULTI){if(!sel.has(g)&&w.indexOf(g)>=0)return false}
+  const m=w.match(/([aiou])[b-df-hj-np-tv-z]e$/);if(m&&!sel.has(m[1]+'_e'))return false;
+  const multi=[],singles=new Set(),magic=[];
+  sel.forEach(function(t){if(t.indexOf('_')>0)magic.push(t);else if(t.length>1)multi.push(t);else singles.add(t)});
+  multi.sort(function(a,b){return b.length-a.length});
+  const n=w.length,ok=new Array(n+1).fill(false);ok[0]=true;
+  for(let i=0;i<n;i++){if(!ok[i])continue;
+    if(singles.has(w[i]))ok[i+1]=true;
+    for(const t of multi){if(w.startsWith(t,i))ok[i+t.length]=true}
+    for(const t of magic){if(w[i]===t[0]&&i+3===n&&w[i+2]==='e'&&singles.has(w[i+1]))ok[n]=true}}
+  return ok[n]}
+// RD-END
+
+/* ---------- helpers ---------- */
+function wcls(t){return 'word'+(t.length>14?' long':'')}
+function rcls(t){return 'ru'+(t.length>16?' long':'')}
+const app=document.getElementById('app');
+function h(tag,attrs){const e=document.createElement(tag);const a=attrs||{};for(const k in a){const v=a[k];if(k==='class')e.className=v;else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(let i=2;i<arguments.length;i++){const kids=[].concat(arguments[i]);for(const c of kids){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}}return e}
+function mount(){app.replaceChildren.apply(app,[].filter.call(arguments,function(x){return x!=null&&x!==false}));window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- progress ---------- */
+function freshS(){return{lv:{},stars:0,streak:0,last:''}}
+let DB={players:[],cur:null},S=freshS(),P=null;
+try{const r=localStorage.getItem('ew2');if(r)DB=JSON.parse(r);else{const o=localStorage.getItem('ew1');if(o){DB.players.push({id:'p1',name:'Игрок',emo:'🦊',S:Object.assign(freshS(),JSON.parse(o)),hist:[]});DB.cur='p1'}}}catch(e){}
+function setCur(){P=DB.players.find(function(x){return x.id===DB.cur})||null;S=P?P.S:freshS()}
+setCur();
+function save(){try{localStorage.setItem('ew2',JSON.stringify(DB))}catch(e){}}
+const lv=function(w){return S.lv[w.key]||0};
+function bump(w,d){S.lv[w.key]=Math.max(0,Math.min(5,lv(w)+d));save()}
+const learned=function(w){return lv(w)>=3};
+function dstr(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function markDay(){const t=dstr(new Date());if(S.last===t)return;const y=dstr(new Date(Date.now()-864e5));S.streak=(S.last===y)?S.streak+1:1;S.last=t;save()}
+function streakNow(){const t=dstr(new Date()),y=dstr(new Date(Date.now()-864e5));return(S.last===t||S.last===y)?S.streak:0}
+function pick(ws,n){return ws.map(function(w){return{w:w,s:lv(w)+Math.random()*2}}).sort(function(a,b){return a.s-b.s}).slice(0,n).map(function(x){return x.w})}
+
+/* ---------- sound ---------- */
+let voice=null,voiceName='';
+try{voiceName=localStorage.getItem('ewv')||''}catch(e){}
+const PREF=['Samantha','Daniel','Karen','Serena','Moira','Tessa','Ava','Allison','Susan','Kate','Oliver','Google US English','Google UK English Female'];
+const NOVEL=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)/i;
+function enVoices(){try{return speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0&&!NOVEL.test(v.name)})}catch(e){return[]}}
+function pickVoice(){
+  const vs=enVoices();if(!vs.length)return;
+  let v=voiceName?vs.find(function(x){return x.name===voiceName}):null;
+  if(!v){
+    const score=function(x){let sc=0;if(/premium|enhanced|улучш|расшир/i.test(x.name))sc+=30;
+      const i=PREF.findIndex(function(q){return x.name.indexOf(q)===0});if(i>=0)sc+=20-i;
+      if(x.lang==='en-GB'||x.lang==='en-US')sc+=3;if(/compact/i.test(x.name))sc-=2;return sc};
+    v=vs.slice().sort(function(x,y){return score(y)-score(x)})[0]}
+  voice=v}
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+let ttsOk=false;
+function unlock(){
+  try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}
+  if(ttsOk)return;ttsOk=true;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+  pickVoice()}
+['touchstart','pointerdown','click'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});
+function say(t){
+  try{
+    const ss=speechSynthesis;pickVoice();
+    const busy=ss.speaking||ss.pending;if(busy)ss.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.85;u.volume=1;
+    window._u=u;
+    if(busy)setTimeout(function(){ss.speak(u)},90);else ss.speak(u);
+  }catch(e){}}
+let FX=true;try{FX=localStorage.getItem('ewfx')!=='0'}catch(e){}
+const CHEER=['Correct!','Excellent!','Great job!','Well done!','Super!','Yes!'];
+function pickR(a){return a[Math.floor(Math.random()*a.length)]}
+function sayQ(list){
+  try{const ss=speechSynthesis;pickVoice();const busy=ss.speaking||ss.pending;if(busy)ss.cancel();
+    const go=function(){window._q=list.map(function(t){const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.85;u.volume=1;return u});window._q.forEach(function(u){ss.speak(u)})};
+    if(busy)setTimeout(go,90);else go()}catch(e){}}
+function fx(list,word){sayQ((FX?list:[]).concat(word?[word]:[]))}
+let AC;function tone(f,d,t){t=t||0;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.15,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+t+d);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+function ding(){tone(660,0.15);tone(880,0.2,0.12)}
+function buzz(){tone(200,0.25)}
+
+/* ---------- ui parts ---------- */
+let curSession=0;
+function topbar(back,label){return h('div',{class:'top'},h('button',{class:'back',onclick:back},'← Назад'),h('div',{class:'ttl'},label||''))}
+function spk(text,cls){return h('button',{class:'spk '+(cls||''),onclick:function(e){e.stopPropagation();say(text)}},'🔊')}
+function distractors(w,A,B,n,k,f){const seen=new Set([k(w)]);const out=[];const lists=[shuffle(A),shuffle(B)];for(const L of lists){for(const x of L){if(out.length>=n)break;if(x.key===w.key||x.en.toLowerCase()===w.en.toLowerCase())continue;if(f&&!f(x))continue;const kk=k(x);if(seen.has(kk))continue;seen.add(kk);out.push(x)}}return out}
+function choices(opts,label,w,done,cls){
+  const grid=h('div',{class:'opts '+(cls||'')});let locked=false,tries=0;
+  function lockAll(){Array.prototype.forEach.call(grid.children,function(c){c.classList.add('lock')})}
+  opts.forEach(function(o){
+    const b=h('button',{class:'opt'},label(o));
+    b.addEventListener('click',function(){
+      if(locked||b.classList.contains('bad'))return;
+      if(o===w){locked=true;lockAll();b.classList.add('good');ding();fx([pickR(CHEER)],w.say);setTimeout(function(){done([[w,tries===0]])},1500)}
+      else{tries++;b.classList.add('bad','lock');buzz();
+        if(tries<2){fx(['Try again!'])}
+        else{locked=true;lockAll();Array.prototype.forEach.call(grid.children,function(c,idx){if(opts[idx]===w)c.classList.add('good')});fx(['No.'],w.say);
+          grid.insertAdjacentElement('afterend',h('button',{class:'next',onclick:function(){done([[w,false]])}},'Дальше ▶'))}}
+    });
+    grid.append(b)});
+  return grid}
+
+/* ---------- modes ---------- */
+const MODES={
+cards:{icon:'🃏',name:'Карточки',desc:'Посмотри, вспомни и переверни',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    const card=h('div',{class:'card'},
+      h('div',{class:'face'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:wcls(w.en)},w.en),spk(w.say),h('div',{class:'hint'},'Нажми на карточку, чтобы увидеть перевод')),
+      h('div',{class:'face back'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:rcls(w.ru)},w.ru),h('div',{class:'hint'},w.en)));
+    const btns=h('div',{class:'btns',style:'visibility:hidden'},
+      h('button',{class:'next sec',onclick:function(){done([[w,false]],true)}},'🔁 Ещё повторю'),
+      h('button',{class:'next',onclick:function(){done([[w,true]])}},'✅ Знаю!'));
+    let flipped=false;
+    card.addEventListener('click',function(){flipped=!flipped;card.classList.toggle('flip',flipped);if(flipped)btns.style.visibility='visible';else say(w.say)});
+    box.append(h('div',{class:'cwrap'},card),btns);
+    setTimeout(function(){say(w.say)},250)}},
+quiz:{icon:'🎯',name:'Выбери перевод',desc:'Слово по-английски — найди по-русски',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    if(Math.random()<0.5){
+      const o2=shuffle([w].concat(distractors(w,c.words,ALL,3,function(x){return x.en.toLowerCase()},function(x){return x.ru!==w.ru})));
+      box.append(h('div',{class:'prompt'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:rcls(w.ru)},w.ru)),
+        h('div',{class:'hint'},'Как это по-английски?'),
+        choices(o2,function(o){return o.en},w,done));
+      return}
+    const opts=shuffle([w].concat(distractors(w,c.words,ALL,3,function(x){return x.ru})));
+    box.append(h('div',{class:'prompt'},h('div',{class:wcls(w.en)},w.en),spk(w.say)),
+      h('div',{class:'hint'},'Что это значит?'),
+      choices(opts,function(o){return o.ru},w,done));
+    setTimeout(function(){say(w.say)},250)}},
+listen:{icon:'🔊',name:'Услышь и выбери',desc:'Послушай слово и найди его',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    let useEmo=false,useEn=false,opts;
+    if(w.emo&&Math.random()<0.4){const d=distractors(w,c.words,ALL,3,function(x){return x.emo},function(x){return !!x.emo});if(d.length===3){useEmo=true;opts=shuffle([w].concat(d))}}
+    if(!useEmo){useEn=Math.random()<0.6;opts=useEn?shuffle([w].concat(distractors(w,c.words,ALL,3,function(x){return x.en.toLowerCase()}))):shuffle([w].concat(distractors(w,c.words,ALL,3,function(x){return x.ru})))}
+    box.append(h('div',{class:'prompt'},spk(w.say,'huge'),h('div',{class:'hint'},'Нажми и слушай. Что ты услышал?')),
+      choices(opts,function(o){return useEmo?o.emo:(useEn?o.en:o.ru)},w,done,useEmo?'emo':''));
+    setTimeout(function(){say(w.say)},300)}},
+picture:{icon:'🖼️',name:'Найди картинку',desc:'Слово и голос — выбери картинку',
+  select:function(c){return pick(c.words.filter(function(w){return !!w.emo}),10)},
+  render:function(w,box,c,done){
+    const d=distractors(w,c.words,ALL,5,function(x){return x.emo},function(x){return !!x.emo});
+    const opts=shuffle([w].concat(d));
+    box.append(h('div',{class:'prompt'},h('div',{class:wcls(w.en)},w.en),spk(w.say),h('div',{class:'hint'},'Какая картинка подходит?')),
+      choices(opts,function(o){return o.emo},w,done,'emo six'));
+    setTimeout(function(){say(w.say)},250)}},
+abcHear:{icon:'🔡',name:'Какая это буква?',desc:'Послушай название и найди букву',
+  select:function(c){return pick(LETTERS,10)},
+  render:function(L,box,c,done){
+    const opts=shuffle([L].concat(shuffle(LETTERS.filter(function(x){return x!==L})).slice(0,3)));
+    box.append(h('div',{class:'prompt'},spk(L.say,'huge'),h('div',{class:'hint'},'Нажми и слушай. Какая это буква?')),
+      choices(opts,function(o){return o.L+o.l},L,done,'emo'));
+    setTimeout(function(){say(L.say)},300)}},
+abcFirst:{icon:'🅰️',name:'С какой буквы слово?',desc:'Слушай слово и находи первую букву',
+  select:function(c){return pick(ALL.filter(function(w){return w.emo&&/^[A-Za-z]/.test(w.en)}),10).map(function(w){const L=w.en.charAt(0).toUpperCase();return{key:'F|'+w.key,L:L,l:L.toLowerCase(),say:w.say,emo:w.emo,en:w.en}})},
+  render:function(it,box,c,done){
+    const opts=shuffle([it].concat(shuffle(LETTERS.filter(function(x){return x.L!==it.L})).slice(0,3)));
+    box.append(h('div',{class:'prompt'},h('div',{class:'big-emo'},it.emo),spk(it.say),h('div',{class:'hint'},'С какой буквы начинается это слово?')),
+      choices(opts,function(o){return o.L+o.l},it,done,'emo'));
+    setTimeout(function(){say(it.say)},300)}},
+sndHear:{icon:'🔎',name:'Найди сочетание в слове',desc:'Слово, голос и нужные буквы',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    const ds=shuffle(SOUNDS.filter(function(s){return s!==w.sd&&!new RegExp(s.re,'i').test(w.en)})).slice(0,3);
+    const opts=shuffle([w].concat(ds));
+    box.append(h('div',{class:'prompt'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:wcls(w.en)},w.en),spk(w.say),h('div',{class:'hint'},'Какое сочетание букв есть в этом слове?')),
+      choices(opts,function(o){return o===w?w.sd.label:o.label},w,done,'snd'));
+    setTimeout(function(){say(w.say)},250)}},
+sndRead:{icon:'👀',name:'Прочитай слово',desc:'Прочитай и найди картинку',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    const d=distractors(w,c.words,ALLPH,3,function(x){return x.emo});
+    const opts=shuffle([w].concat(d));
+    box.append(h('div',{class:'prompt'},h('div',{class:'word'},hlWord(w)),spk(w.say),h('div',{class:'hint'},'Прочитай слово. Какая это картинка?')),
+      choices(opts,function(o){return o.emo},w,done,'emo'))}},
+readPic:{icon:'👀',name:'Прочитай и найди картинку',desc:'Прочитай слово и выбери картинку',
+  select:function(c){return pick(c.words.filter(function(w){return !!w.emo}),10)},
+  render:function(w,box,c,done){
+    const d=distractors(w,c.words,POOLEMO,3,function(x){return x.emo},function(x){return !!x.emo});
+    const opts=shuffle([w].concat(d));
+    box.append(h('div',{class:'prompt'},h('div',{class:'word'},w.en.toLowerCase()),spk(w.say),h('div',{class:'hint'},'Прочитай слово. Какая это картинка?')),
+      choices(opts,function(o){return o.emo},w,done,'emo'))}},
+readCheck:{icon:'👁️',name:'Прочитай и проверь',desc:'Читай про себя, потом проверь',
+  select:function(c){return pick(c.words,10)},
+  render:function(w,box,c,done){
+    const card=h('div',{class:'card'},
+      h('div',{class:'face'},h('div',{class:'word'},w.en.toLowerCase()),h('div',{class:'hint'},'Прочитай слово. Потом нажми на карточку')),
+      h('div',{class:'face back'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:'word'},w.en.toLowerCase()),w.ru?h('div',{class:'hint'},w.ru):null,spk(w.say)));
+    const btns=h('div',{class:'btns',style:'visibility:hidden'},
+      h('button',{class:'next sec',onclick:function(){done([[w,false]],true)}},'🔁 Ещё повторю'),
+      h('button',{class:'next',onclick:function(){done([[w,true]])}},'✅ Прочитал верно!'));
+    let flipped=false;
+    card.addEventListener('click',function(){flipped=!flipped;card.classList.toggle('flip',flipped);if(flipped){btns.style.visibility='visible';say(w.say)}});
+    box.append(h('div',{class:'cwrap'},card),btns)}},
+build:{icon:'🔤',name:'Собери слово',desc:'Составь слово из букв',
+  select:function(c){return pick(c.words.filter(function(w){return /^[A-Za-z]{2,10}$/.test(w.en)}),8)},
+  render:function(w,box,c,done){
+    const target=w.en.toLowerCase();
+    const letters=shuffle(target.split('').map(function(ch,i){return{c:ch,id:i}}));
+    let placed=[],mistakes=0,hints=0,finished=false;
+    const slots=h('div',{class:'slots'}),pool=h('div',{class:'tiles'});
+    function draw(){
+      slots.replaceChildren.apply(slots,target.split('').map(function(ch,i){return h('div',{class:'slot'+(placed[i]?' f':'')},placed[i]?placed[i].c:'')}));
+      pool.replaceChildren.apply(pool,letters.map(function(t){const b=h('button',{class:'tile'},t.c);if(placed.indexOf(t)>=0)b.classList.add('used');else b.addEventListener('click',function(){tap(t)});return b}))}
+    function tap(t){
+      if(finished)return;
+      if(t.c!==target[placed.length]){mistakes++;buzz();slots.classList.add('shake');setTimeout(function(){slots.classList.remove('shake')},400);return}
+      placed.push(t);draw();
+      if(placed.length===target.length){finished=true;ding();fx([pickR(CHEER)],w.say);hintBtn.style.display='none';setTimeout(function(){done([[w,mistakes<=2&&hints===0]])},1300)}}
+    const hintBtn=h('button',{class:'small',onclick:function(){if(finished)return;const t=letters.find(function(x){return placed.indexOf(x)<0&&x.c===target[placed.length]});if(t){hints++;tap(t)}}},'💡 Подсказка');
+    box.append(h('div',{class:'prompt'},w.emo?h('div',{class:'big-emo'},w.emo):null,h('div',{class:rcls(w.ru)},w.ru),spk(w.say),h('div',{class:'hint'},'Как это по-английски?')),slots,pool,hintBtn);
+    draw();setTimeout(function(){say(w.say)},250)}},
+match:{icon:'🧩',name:'Найди пару',desc:'Соедини слово и перевод',
+  select:function(c){
+    const ws=pick(c.words,14),rounds=[];let cur=[];
+    for(const w of ws){if(cur.some(function(x){return x.ru===w.ru||x.en.toLowerCase()===w.en.toLowerCase()}))continue;cur.push(w);if(cur.length===5){rounds.push(cur);cur=[]}}
+    if(cur.length>=3)rounds.push(cur);
+    return rounds.slice(0,2)},
+  render:function(round,box,c,done){
+    const L=shuffle(round),R=shuffle(round);let selL=null,selR=null,matched=0;
+    const res=new Map(round.map(function(w){return[w,true]}));
+    const lc=h('div',{class:'col'}),rc=h('div',{class:'col'});
+    function clearSel(){[].forEach.call(box.querySelectorAll('.mb.sel'),function(e){e.classList.remove('sel')});selL=selR=null}
+    function check(){
+      if(!selL||!selR)return;
+      if(selL.w===selR.w){selL.b.classList.add('done');selR.b.classList.add('done');selL=selR=null;matched++;ding();fx([matched===round.length?pickR(CHEER):'Yes!']);
+        if(matched===round.length)setTimeout(function(){done(Array.from(res.entries()))},700)}
+      else{res.set(selL.w,false);res.set(selR.w,false);buzz();fx(['No. Try again!']);const a=selL.b,b=selR.b;a.classList.add('wrong');b.classList.add('wrong');selL=selR=null;setTimeout(function(){a.classList.remove('wrong','sel');b.classList.remove('wrong','sel')},500)}}
+    L.forEach(function(w){const b=h('button',{class:'mb'},w.en);b.addEventListener('click',function(){if(b.classList.contains('wrong'))return;[].forEach.call(lc.children,function(e){e.classList.remove('sel')});b.classList.add('sel');selL={w:w,b:b};say(w.say);check()});lc.append(b)});
+    R.forEach(function(w){const b=h('button',{class:'mb'},w.ru);b.addEventListener('click',function(){if(b.classList.contains('wrong'))return;[].forEach.call(rc.children,function(e){e.classList.remove('sel')});b.classList.add('sel');selR={w:w,b:b};check()});rc.append(b)});
+    box.append(h('div',{class:'hint'},'Нажми слово слева и его перевод справа'),h('div',{class:'match'},lc,rc))}}
+};
+const MODE_ORDER=['cards','quiz','listen','picture','build','match'];
+
+function runSession(key,ctx){
+  const M=MODES[key];const my=++curSession;
+  const items=M.select(ctx);
+  if(!items.length){mount(topbar(ctx.back,M.name),h('p',{class:'msg'},'В этой теме для такого занятия слишком мало подходящих слов. Выбери другое занятие 🙂'));return}
+  let i=0,tried=0,ok=0,earn=0;const requeued=new Set();
+  const bar=h('div',{class:'bar'},h('i'));
+  function step(){
+    if(my!==curSession)return;
+    if(i>=items.length)return finish();
+    bar.firstChild.style.width=Math.round(i/items.length*100)+'%';
+    const box=h('div',{class:'q'});
+    mount(topbar(ctx.back,M.name),bar,box);
+    const item=items[i];
+    M.render(item,box,ctx,function(res,requeue){
+      if(my!==curSession)return;
+      res.forEach(function(r){tried++;if(r[1]){ok++;earn++}bump(r[0],r[1]?1:-1)});
+      if(requeue&&!requeued.has(item)){requeued.add(item);items.push(item)}
+      i++;step()});
+  }
+  function finish(){
+    S.stars+=earn;markDay();
+    if(P){P.hist=P.hist||[];P.hist.push({t:Date.now(),m:key,n:ctx.name||'',ok:ok,tr:tried,st:earn});if(P.hist.length>300)P.hist.splice(0,P.hist.length-300)}
+    save();
+    const pct=tried?ok/tried:1;fx([pct>=0.9?'Excellent!':pct>=0.6?'Well done!':'Good try!']);
+    mount(h('div',{class:'end'},
+      h('div',{class:'big-emo'},pct>=0.9?'🎉':pct>=0.6?'😊':'💪'),
+      h('h2',{},pct>=0.9?'Отлично! 🏆':pct>=0.6?'Молодец! 👏':'Хорошая тренировка!'),
+      h('p',{},'Правильно: '+ok+' из '+tried),
+      h('div',{class:'earn'},'⭐ +'+earn),
+      h('button',{class:'next',onclick:function(){runSession(key,ctx)}},'Ещё раз 🔁'),
+      h('button',{class:'next sec',onclick:ctx.back},'К занятиям'),
+      h('button',{class:'next sec',onclick:showHome},'На главную')));
+  }
+  step();
+}
+
+/* ---------- screens ---------- */
+const EMOS=['🦊','🐼','🐯','🦁','🐸','🐙','🦄','🐶','🐱','🚀'];
+function showPlayers(first){
+  curSession++;
+  const rows=DB.players.map(function(p){return h('div',{class:'prow'},
+    h('button',{class:'row',onclick:function(){DB.cur=p.id;setCur();save();showHome()}},h('div',{class:'em'},p.emo),h('b',{},p.name),h('span',{},'⭐ '+p.S.stars+(p.id===DB.cur?' ✅':''))),
+    h('button',{class:'del',onclick:function(){if(confirm('Удалить игрока '+p.name+' вместе с прогрессом?')){DB.players=DB.players.filter(function(x){return x!==p});if(DB.cur===p.id)DB.cur=DB.players.length?DB.players[0].id:null;setCur();save();showPlayers(!P)}}},'🗑'))});
+  let emo=EMOS[DB.players.length%EMOS.length];
+  const inp=h('input',{class:'inp',type:'text',placeholder:'Имя',maxlength:'20'});
+  const eb=h('div',{class:'emopick'},EMOS.map(function(e){return h('button',{class:'eb'+(e===emo?' sel':''),onclick:function(){emo=e;[].forEach.call(eb.children,function(c){c.classList.toggle('sel',c.textContent===e)})}},e)}));
+  const add=h('button',{class:'next',onclick:function(){const n=inp.value.trim();if(!n){inp.focus();return}const id='p'+Date.now();DB.players.push({id:id,name:n,emo:emo,S:freshS(),hist:[]});DB.cur=id;setCur();save();showHome()}},'Начать ➕');
+  mount(P?topbar(showHome,'Кто играет?'):null,
+    !P?h('div',{class:'thead'},h('div',{class:'big-emo'},'👋'),h('h1',{},'Привет!'),h('div',{class:'mut'},'Как тебя зовут?')):null,
+    rows.length?h('div',{class:'apanel',style:'min-height:0'},rows):null,
+    h('h3',{class:'sec'},rows.length?'Новый игрок':'Введи имя'),inp,
+    h('div',{class:'hint',style:'margin-top:12px'},'Выбери значок'),eb,add,
+    h('p',{class:'hint'},'У каждого игрока свой прогресс и своя история. Всё хранится только на этом телефоне.'));
+}
+function showHistory(){
+  curSession++;
+  const hs=(P.hist||[]).slice().reverse().slice(0,80);
+  let tot=0,tst=0;(P.hist||[]).forEach(function(e){tot++;tst+=e.st});
+  const kids=[topbar(showHome,P.emo+' '+P.name),h('h2',{},'📈 История'),
+    h('div',{class:'chips'},h('div',{class:'chip'},'Занятий: '+tot),h('div',{class:'chip'},'⭐ '+S.stars),h('div',{class:'chip'},'✅ '+ALL.filter(learned).length+' слов выучено'))];
+  if(!hs.length)kids.push(h('p',{class:'msg'},'Пока пусто. Закончи первое занятие, и оно появится здесь 🙂'));
+  let day='',box=null;
+  hs.forEach(function(e){
+    const d=new Date(e.t),dl=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    if(dl!==day){day=dl;const same=hs.filter(function(x){return new Date(x.t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})===dl});
+      const ok=same.reduce(function(a,x){return a+x.ok},0),tr=same.reduce(function(a,x){return a+x.tr},0),st=same.reduce(function(a,x){return a+x.st},0);
+      kids.push(h('h3',{class:'sec'},dl+' · '+same.length+' зан. · '+ok+'/'+tr+' · ⭐ '+st));
+      box=h('div',{class:'apanel',style:'min-height:0'});kids.push(box)}
+    const M=MODES[e.m];
+    box.append(h('div',{class:'row'},h('div',{class:'em'},M?M.icon:'•'),h('b',{},(M?M.name:e.m)+(e.n?' · '+e.n:'')),h('span',{},d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · '+e.ok+'/'+e.tr+' · ⭐'+e.st)))});
+  mount.apply(null,kids);
+}
+const DEFRD=['s','a','t','p','i','n','d','o','g','r','e','m'];
+const LETORDER=['b','d','ck','k','q','f','j','z','c','x','l','w','v','u','y','h','s','a','t','p','i','n','o','g','r','e','m'];
+const COMBOS=['sh','ch','th','ng','wh','qu','ee','ea','oo','ai','ay','ar','or','er','ir','ur','ou','ow','oi','oy','igh'];
+const MAGIC=['a_e','i_e','o_e','u_e'];
+const GROUPS=[['b','d'],['ck','k','q'],['f'],['j','z'],['c','k','x','q'],['l','w','v','b','u'],['y','h'],['s','a','t','p','i','n','d','o','g','r','e','m']];
+function getRd(){if(!P.rd)P.rd={sel:DEFRD.slice(),custom:[]};return P.rd}
+function showReadSet(){
+  curSession++;
+  const rd=getRd(),chips=new Map(),info=h('div');
+  function tog(t){const i=rd.sel.indexOf(t);if(i>=0)rd.sel.splice(i,1);else rd.sel.push(t);save();refresh()}
+  function chip(t){const b=h('button',{class:'cp'},t);b.addEventListener('click',function(){tog(t)});chips.set(t,b);return b}
+  function setMany(g,on){g.forEach(function(t){const i=rd.sel.indexOf(t);if(on){if(i<0)rd.sel.push(t)}else if(i>=0)rd.sel.splice(i,1)});save();refresh()}
+  function refresh(){
+    chips.forEach(function(b,t){b.classList.toggle('on',rd.sel.indexOf(t)>=0)});
+    const ws=POOL.filter(function(w){return decodable(w.en,new Set(rd.sel))});
+    const ctx={words:ws,name:'Чтение по буквам',back:showReadSet};
+    const kids=[h('h3',{class:'sec'},'Подходящих слов: '+ws.length+' (с картинками: '+ws.filter(function(w){return w.emo}).length+')')];
+    if(!ws.length)kids.push(h('p',{class:'msg'},'Для выбранных букв пока нет слов. Отметь ещё несколько букв, например гласные a, e, i, o, u.'));
+    else{
+      kids.push(h('div',{class:'modes'},modeBtn('readPic',ctx),modeBtn('readCheck',ctx),modeBtn('build',ctx)));
+      kids.push(h('details',{},h('summary',{},'📋 Слова для чтения (нажми — услышишь)'),ws.slice(0,250).map(function(w){return h('button',{class:'row',onclick:function(){say(w.say)}},h('div',{class:'em'},w.emo||'•'),h('b',{},w.en.toLowerCase()),h('span',{},w.ru||''),h('span',{},'🔊'))})))}
+    info.replaceChildren.apply(info,kids)}
+  const groups=GROUPS.map(function(g){return h('button',{class:'small',onclick:function(){setMany(g,!g.every(function(t){return rd.sel.indexOf(t)>=0}))}},g.join(' '))});
+  const custom=rd.custom.map(function(t){return h('span',{class:'cust'},chip(t),h('button',{class:'cx',onclick:function(){rd.custom=rd.custom.filter(function(x){return x!==t});const i=rd.sel.indexOf(t);if(i>=0)rd.sel.splice(i,1);save();showReadSet()}},'×'))});
+  const inp=h('input',{class:'inp',type:'text',placeholder:'например: ph, kn',maxlength:'16',autocapitalize:'none',autocorrect:'off',spellcheck:'false'});
+  const addBtn=h('button',{class:'small',onclick:function(){
+    const toks=inp.value.toLowerCase().split(/[\s,;]+/).filter(function(t){return /^[a-z]{2,4}$/.test(t)&&LETORDER.concat(COMBOS,rd.custom).indexOf(t)<0});
+    if(!toks.length){inp.focus();return}
+    toks.forEach(function(t){rd.custom.push(t);rd.sel.push(t)});save();showReadSet()}},'➕ Добавить');
+  mount(topbar(showReading,''),
+    h('div',{class:'thead'},h('div',{class:'big-emo'},'📚'),h('h1',{},'Слова по буквам'),h('div',{class:'mut'},'Отметь буквы и звуки, которые вы уже прошли. Слова подберутся только из них.')),
+    h('h3',{class:'sec'},'Быстрый выбор'),
+    h('div',{class:'chipgrid'},groups,h('button',{class:'small',onclick:function(){setMany(LETORDER,true)}},'все буквы'),h('button',{class:'small',onclick:function(){rd.sel.length=0;save();refresh()}},'очистить')),
+    h('h3',{class:'sec'},'Буквы'),h('div',{class:'chipgrid'},LETORDER.map(chip)),
+    h('h3',{class:'sec'},'Сочетания'),h('div',{class:'chipgrid'},COMBOS.map(chip)),
+    h('h3',{class:'sec'},'Магическая e (a_e: cake)'),h('div',{class:'chipgrid'},MAGIC.map(chip)),
+    h('h3',{class:'sec'},'Свои сочетания'),h('div',{class:'chipgrid'},custom),
+    h('div',{class:'addrow'},inp,addBtn),
+    info);
+  refresh();
+}
+function showVoices(){
+  curSession++;
+  const vs=enVoices();
+  const rows=vs.map(function(v){return h('button',{class:'row',onclick:function(){voiceName=v.name;try{localStorage.setItem('ewv',v.name)}catch(e){};voice=v;say('Hello! Apple, banana, elephant.');showVoices()}},h('b',{},v.name),h('span',{},v.lang),h('span',{},voice&&voice.name===v.name?'✅':'🔊'))});
+  mount(topbar(showHome,'Голос'),
+    h('button',{class:'mode',onclick:function(){FX=!FX;try{localStorage.setItem('ewfx',FX?'1':'0')}catch(e){};if(FX)fx(['Excellent!']);showVoices()}},h('div',{class:'mi'},'🗣️'),h('span',{},h('b',{},'Голосовые подсказки: '+(FX?'включены':'выключены')),h('small',{},'Correct! Excellent! Try again! Yes! No!'))),
+    h('p',{class:'hint'},'Нажми на голос, чтобы услышать его. Выбранный голос запомнится.'),
+    vs.length?h('div',{class:'apanel'},rows):h('p',{class:'msg'},'Английские голоса не найдены. Скачай их: Настройки → Универсальный доступ → Устный контент → Голоса → English.'),
+    h('p',{class:'hint'},'Лучше выбирать голоса с пометкой Enhanced или Premium (например, Samantha или Daniel): они звучат естественнее. Скачать их можно там же, в настройках телефона.'));
+}
+function showHome(){
+  curSession++;
+  if(!P){showPlayers(true);return}
+  const total=ALL.length,lrn=ALL.filter(learned).length;
+  const tiles=TOPICS.map(function(t){
+    const n=t.words.filter(learned).length;
+    return h('button',{class:'tt',onclick:function(){showTopic(t)}},h('div',{class:'e'},t.emo),h('b',{},t.name),h('small',{},n+' / '+t.words.length),h('div',{class:'pb'},h('i',{style:'width:'+Math.round(n/t.words.length*100)+'%'})))});
+  mount(
+    h('h1',{},'English Words 🇬🇧'),
+    h('div',{class:'chips'},h('button',{class:'chip',onclick:function(){showPlayers()}},P.emo+' '+P.name+' ▾'),h('button',{class:'chip',onclick:showHistory},'📈 История'),h('div',{class:'chip'},'⭐ '+S.stars),h('div',{class:'chip'},'🔥 '+streakNow()+' дн.'),h('div',{class:'chip'},'✅ '+lrn+' / '+total)),
+    h('button',{class:'hero',onclick:function(){showTopic(ALLTOPIC)}},h('div',{class:'e'},'🌈'),h('span',{},h('b',{},'Все слова вместе'),h('small',{},'Сначала те, что ещё не выучены'))),
+    h('button',{class:'hero alt',onclick:showReading},h('div',{class:'e'},'📖'),h('span',{},h('b',{},'Учимся читать'),h('small',{},'Буквы, звуки и сочетания букв'))),
+    h('div',{class:'grid'},tiles),
+    h('div',{class:'foot'},h('button',{style:'color:var(--pri);margin-right:18px',onclick:showVoices},'🔈 Для родителей: выбрать голос'),h('button',{onclick:function(){if(confirm('Сбросить прогресс и историю игрока '+P.name+'?')){P.S=freshS();P.hist=[];setCur();save();showHome()}}},'Для родителей: сбросить прогресс')));
+}
+function modeOk(k,ws){
+  if(k==='build')return ws.filter(function(w){return /^[A-Za-z]{2,10}$/.test(w.en)}).length>=3;
+  if(k==='picture')return ws.filter(function(w){return !!w.emo}).length>=3;
+  return true}
+function showTopic(t){
+  curSession++;
+  const ctx={words:t.words,name:t.name,back:function(){showTopic(t)}};
+  const n=t.words.filter(learned).length;
+  const modes=MODE_ORDER.filter(function(k){return modeOk(k,t.words)}).map(function(k){const M=MODES[k];return h('button',{class:'mode',onclick:function(){runSession(k,ctx)}},h('div',{class:'mi'},M.icon),h('span',{},h('b',{},M.name),h('small',{},M.desc)))});
+  const rows=t.words.map(function(w){return h('button',{class:'row',onclick:function(){say(w.say)}},h('div',{class:'em'},w.emo||'•'),h('b',{},w.en),h('span',{},w.ru),h('span',{},learned(w)?'✅':'🔊'))});
+  mount(topbar(showHome,''),
+    h('div',{class:'thead'},h('div',{class:'big-emo'},t.emo),h('h1',{},t.name),h('div',{class:'mut'},'Слов: '+t.words.length+' · выучено: '+n)),
+    h('div',{class:'modes'},modes),
+    h('details',{},h('summary',{},'📋 Список слов (нажми — услышишь)'),rows));
+}
+function hlWord(w){const m=new RegExp(w.sd.re,'i').exec(w.en);if(!m)return w.en;return h('span',{},w.en.slice(0,m.index),h('span',{class:'hl'},m[0]),w.en.slice(m.index+m[0].length))}
+function modeBtn(k,ctx){const M=MODES[k];return h('button',{class:'mode',onclick:function(){runSession(k,ctx)}},h('div',{class:'mi'},M.icon),h('span',{},h('b',{},M.name),h('small',{},M.desc)))}
+function showReading(){
+  curSession++;
+  const lctx={words:LETTERS,name:'Буквы',back:showReading},sctx={words:ALLPH,name:'Звуки и сочетания',back:showReading};
+  const tiles=SOUNDS.map(function(sd){const n=sd.words.filter(learned).length;return h('button',{class:'tt',onclick:function(){showSound(sd)}},h('div',{class:'lab'},sd.label),h('small',{},n+' / '+sd.words.length),h('div',{class:'pb'},h('i',{style:'width:'+Math.round(n/sd.words.length*100)+'%'})))});
+  mount(topbar(showHome,''),
+    h('div',{class:'thead'},h('div',{class:'big-emo'},'📖'),h('h1',{},'Учимся читать')),
+    h('h3',{class:'sec'},'Читать слова'),
+    h('div',{class:'modes'},h('button',{class:'mode',onclick:showReadSet},h('div',{class:'mi'},'📚'),h('span',{},h('b',{},'Слова по пройденным буквам'),h('small',{},'Отметь буквы и звуки — подберём слова')))),
+    h('h3',{class:'sec'},'Буквы'),
+    h('div',{class:'modes'},
+      h('button',{class:'mode',onclick:showAlphabet},h('div',{class:'mi'},'🔠'),h('span',{},h('b',{},'Алфавит'),h('small',{},'Нажимай на буквы и слушай'))),
+      modeBtn('abcHear',lctx),modeBtn('abcFirst',lctx)),
+    h('h3',{class:'sec'},'Звуки и сочетания букв'),
+    h('div',{class:'modes'},modeBtn('sndHear',sctx),modeBtn('sndRead',sctx)),
+    h('h3',{class:'sec'},'Учить по одному сочетанию'),
+    h('div',{class:'grid'},tiles));
+}
+function showAlphabet(){
+  curSession++;
+  const panel=h('div',{class:'apanel prompt'},h('div',{class:'hint'},'Нажми на любую букву'));
+  function show(L){panel.replaceChildren(h('div',{class:'bigl'},L.L+' '+L.l),h('div',{class:'big-emo'},L.exEmo),h('div',{class:'word'},L.ex));say(L.say+'. '+L.ex)}
+  mount(topbar(showReading,'Алфавит'),panel,h('div',{class:'alpha'},LETTERS.map(function(L){return h('button',{class:'al',onclick:function(){show(L)}},L.L+L.l)})));
+}
+function showSound(sd){
+  curSession++;
+  const t=sd.id==='all'?ALLSND:sd;
+  const ctx={words:t.words,name:'Звук '+t.label,back:function(){showSound(sd)}};
+  const n=t.words.filter(learned).length;
+  const rows=t.words.map(function(w){return h('button',{class:'row',onclick:function(){say(w.say)}},h('div',{class:'em'},w.emo),h('b',{},hlWord(w)),h('span',{},learned(w)?'✅':'🔊'))});
+  mount(topbar(showReading,''),
+    h('div',{class:'thead'},h('div',{class:'bigl'},t.label),h('div',{class:'mut'},'Слов: '+t.words.length+' · выучено: '+n)),
+    h('div',{class:'modes'},modeBtn('sndHear',ctx),modeBtn('sndRead',ctx)),
+    h('details',{open:'open'},h('summary',{},'📋 Слова с этим сочетанием (нажми — услышишь)'),rows));
+}
+showHome();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
