@@ -120,6 +120,7 @@ input{-webkit-user-select:text;user-select:text;font:inherit;font-size:18px}
 .word.long{font-size:24px;line-height:1.25}
 .ru.long{font-size:22px;line-height:1.25}
 .opt,.mb{line-height:1.2;word-break:break-word}
+.small.on{background:var(--pri);color:#fff}
 </style>
 </head>
 <body>
@@ -238,9 +239,10 @@ const LETTERS=LET.map(function(r){return{key:'L|'+r[0],L:r[0],l:r[0].toLowerCase
 
 // RD-START
 const RB="bat|🦇|летучая мышь,bag|👜|сумка,box|📦|коробка,bun|🥐|булочка,cap|🧢|кепка,cup|☕|чашка,jam|🍓|варенье,jet|🛩️|реактивный самолёт,kid|🧒|ребёнок,map|🗺️|карта,net|🥅|сетка,nut|🥜|орех,pan|🍳|сковорода,pig|🐷|свинья,pin|📌|булавка,pot|🍲|кастрюля,rat|🐀|крыса,web|🕸️|паутина,zip|🤐|молния (застёжка),sit|🪑|сидеть,dig|⛏️|копать,lip|👄|губа,log|🪵|бревно,tin|🥫|консервная банка,wet|💦|мокрый,win|🏆|побеждать,ham|🍖|ветчина,hut|🛖|хижина,mad|😡|сердитый,nap|😴|дремать,tap|🚰|кран,rod|🎣|удочка,bug|🐛|жучок,elf|🧝|эльф,ink|🖋️|чернила,ox|🐂|бык,art|🎨|искусство,axe|🪓|топор,gem|💎|драгоценный камень,gift|🎁|подарок,tent|⛺|палатка,frog|🐸|лягушка,drum|🥁|барабан,flag|🚩|флаг,stop|🛑|стоп,clap|👏|хлопать,plug|🔌|вилка (электрическая),step|👣|шаг,hop|🐇|прыгать,yam|🍠|батат,jug|🏺|кувшин".split(',').map(function(r){const a=r.split('|');return{key:'R|'+a[0],en:a[0],ru:a[2],emo:a[1],say:a[0]}});
+const BANK2='at|в / у; as|как; is|есть / является; it|это / оно; in|в; on|на; an|какой-то (перед гласной); if|если; up|вверх; us|нам / нас; so|так; no|нет; go|идти; to|к / в; do|делать; be|быть; he|он; me|мне / меня; we|мы; my|мой; am|являюсь; and|и; but|но; not|не; can|мочь / уметь; did|сделал; had|имел; get|получать; got|получил; let|позволять; her|её; him|его / ему; his|его; then|потом; them|им / их; this|это; that|то / тот; with|с; when|когда; from|из / от; out|наружу; now|сейчас; how|как; off|выключено / прочь;sat|сидел; tap|кран; pat|похлопать; sap|сок растения; man|мужчина|👨; can|банка; cap|кепка; map|карта; nap|дремота; rat|крыса; bat|летучая мышь; mat|коврик; fat|толстый; had|имел; pad|блокнот; lad|парень; tag|ярлык; rag|тряпка; wag|вилять хвостом; ram|баран|🐏; fan|вентилятор; ran|бежал; tan|загар; pal|приятель; gap|промежуток; lap|колени; wax|воск; tax|налог; add|добавлять|➕; act|действовать; ask|спрашивать;men|мужчины; pet|домашний питомец; set|набор; get|получать; beg|просить; peg|колышек; end|конец; elk|лось; hem|подол; den|логово; fed|кормил; led|вёл; yet|ещё / уже; nest|гнездо; best|лучший; test|тест; vest|жилет; rest|отдых; west|запад; left|левый; belt|ремень; melt|таять; help|помогать; held|держал; fell|упал; tell|рассказывать; well|хорошо; bell|колокольчик|🔔; sell|продавать; yell|кричать; smell|запах; spell|произносить по буквам; send|посылать; bend|сгибать; mend|чинить; lend|одалживать; next|следующий;sit|сидеть; pit|яма; tip|кончик / совет; sip|глоток; fin|плавник; bin|мусорное ведро; fig|инжир; wig|парик; hip|бедро; dip|окунуть; rip|рвать; six|шесть|6️⃣; mix|смешивать; fix|чинить; lid|крышка; hid|прятал; bit|кусочек; fit|подходить; hit|ударить; kit|набор; rim|ободок; dim|тусклый; lift|поднимать; list|список; wind|ветер|💨; mist|дымка; fist|кулак; silk|шёлк; bill|счёт; fill|наполнять; pill|таблетка|💊; will|будет; mill|мельница; spin|вращать; skin|кожа; skip|прыгать; slip|поскользнуться; trip|поездка; drip|капать; grip|хватка; grin|ухмылка; flip|переворачивать; snap|щёлкать;dot|точка; lot|много; cot|раскладушка; top|верх; mop|швабра; pop|хлопок; fog|туман|🌫️; jog|бегать трусцой; job|работа; nod|кивать; drop|капля; spot|пятно; dock|причал; block|блок; trap|ловушка; grab|хватать; flat|плоский; plan|план; plum|слива; slap|шлёпать; slam|хлопнуть; swam|плыл; camp|лагерь; damp|сырой; ramp|пандус; band|группа; land|земля; pond|пруд; lost|потерянный; cost|стоить; soft|мягкий;fun|веселье; pup|щенок; hug|обнимать|🤗; mug|кружка; rug|ковёр; dug|копал; tug|тянуть; bud|почка; mud|грязь; cut|резать|✂️; rub|тереть; tub|ванна; sum|сумма; gum|жвачка; hum|напевать; bump|шишка; dump|свалка; lump|комок; pump|насос; must|должен; dust|пыль; just|только что; luck|удача; truck|грузовик|🚚; stuck|застрял;back|спина / назад; pack|упаковывать; sack|мешок; deck|палуба; peck|клевать; sick|больной; pick|выбирать; tick|галочка; lick|лизать; kick|пинать; stick|палка; trick|фокус; brick|кирпич|🧱; quick|быстрый; lock|замок|🔒; clock|часы|🕐; duck|утка;went|пошёл; wind|ветер; kit|набор; jam|варенье; zip|молния;shed|сарай; dish|блюдо; wish|желание; shut|закрывать; shell|ракушка|🐚; shin|голень; rush|спешить; bush|куст; cash|наличные; ash|пепел; push|толкать; shelf|полка; fresh|свежий; flash|вспышка; crash|авария;chip|чипс / фишка; chop|рубить; chat|болтать; chess|шахматы|♟️; much|много; such|такой; rich|богатый; lunch|обед; bench|скамейка; chest|грудь / сундук; check|проверять;thin|тонкий; thick|толстый (предмет); bath|ванна; path|тропинка; math|математика; moth|мотылёк; cloth|ткань;hang|вешать; bang|бах; rang|звонил; sang|пел; lung|лёгкое; thing|вещь; bring|приносить; swing|качели; string|верёвка; sting|жалить; wrong|неправильный;whip|кнут; which|какой / который; whisk|венчик; wheel|колесо|🛞;quit|бросить; quiz|викторина; quack|кряканье; queen|королева|👸; quilt|лоскутное одеяло; squid|кальмар|🦑;see|видеть; seed|семя|🌱; need|нуждаться; keep|хранить; deep|глубокий; week|неделя|📅; jeep|джип; sweet|сладкий; speed|скорость; feel|чувствовать; peel|чистить кожуру;leaf|лист|🍃; meat|мясо; seat|сиденье; beat|бить; bean|боб|🫘; team|команда; dream|мечта|💭; teach|учить; speak|говорить; leap|прыжок; mean|означать; heat|жара; neat|аккуратный;soon|скоро; pool|бассейн; tool|инструмент; room|комната; boot|ботинок|🥾; roof|крыша; spoon|ложка|🥄; wood|дерево (материал); hook|крючок; took|взял; balloon|шар|🎈;nail|ноготь / гвоздь; mail|почта; sail|парус; pain|боль; paint|краска|🎨; say|говорить; stay|оставаться; way|путь; may|можно; pay|платить; tray|поднос; away|прочь / далеко; hay|сено; clay|глина; spray|брызгать; brain|мозг; chain|цепь;jar|банка; bar|брусок; card|открытка; dark|тёмный; barn|амбар; yard|двор; hard|твёрдый / трудный; sharp|острый; march|маршировать; start|начинать; smart|умный; scarf|шарф;for|для; corn|кукуруза|🌽; fork|вилка|🍴; storm|буря; sport|спорт; north|север; born|рождённый; port|порт; sort|сортировать; fort|форт; cord|шнур; torn|порванный;fern|папоротник; dirt|грязь; sir|господин; stir|помешивать; fur|мех; turn|поворачивать; burn|гореть; hurt|ранить; nurse|медсестра; purse|кошелёк; curl|локон; surf|сёрфинг; turtle|черепаха|🐢;loud|громкий; round|круглый; found|нашёл; sound|звук; ground|земля; count|считать; south|юг; town|городок; crown|корона|👑; clown|клоун|🤡; owl|сова|🦉; tower|башня; shower|душ;oil|масло; coin|монета|🪙; join|присоединяться; boil|кипеть; soil|почва; joy|радость; enjoy|наслаждаться;high|высокий; light|свет; fight|драка; sight|зрение; tight|тугой; bright|яркий; flight|полёт; might|мог бы;road|дорога; soap|мыло|🧼; toad|жаба; toast|тост|🍞; float|плавать на поверхности; foam|пена;pie|пирог|🥧; tie|галстук; lie|лгать; glue|клей; true|правда; clue|подсказка; few|несколько; grew|рос; chew|жевать; flew|летел; drew|рисовал; crew|команда; saw|пила; jaw|челюсть; claw|коготь; straw|соломинка; yawn|зевать; lawn|газон;phone|телефон|📱; graph|график; knit|вязать; knot|узел; knock|стучать; knife|нож; wrap|заворачивать; wrist|запястье;make|делать; bake|печь; name|имя; game|игра|🎮; same|одинаковый; late|поздно; gate|ворота; safe|безопасный; wave|волна|🌊; gave|дал; save|спасать; cave|пещера;time|время; line|линия; mile|миля; smile|улыбка|😊; ride|ехать верхом; hide|прятать; slide|горка; drive|вести машину; hive|улей; dive|нырять; bite|кусать; pine|сосна; wide|широкий; side|сторона;home|дом|🏡; bone|кость|🦴; rose|роза|🌹; note|записка; hole|дыра; pole|шест; smoke|дым; joke|шутка; rope|верёвка; hope|надеяться; cone|конус; close|закрывать; those|те; zone|зона; robe|халат; globe|глобус;cube|куб; tube|труба; cute|милый; huge|огромный; mule|мул; rude|грубый; tune|мелодия; use|использовать; flute|флейта;'.split(';').map(function(x){return x.trim()}).filter(Boolean).map(function(r){const a=r.split('|');const lo=a[0].toLowerCase();return{key:'R|'+lo,en:a[0],ru:a[1],emo:a[2]||EMO[lo]||'',say:a[0]}});
 const POOL=[],seenR=new Set();
 function addPool(w){const k=w.en.toLowerCase();if(!/^[a-z]{2,12}$/.test(k)||seenR.has(k))return;seenR.add(k);POOL.push(w)}
-ALL.forEach(addPool);RB.forEach(addPool);ALLPH.forEach(addPool);
+ALL.forEach(addPool);RB.forEach(addPool);BANK2.forEach(addPool);ALLPH.forEach(addPool);
 const POOLEMO=POOL.filter(function(w){return !!w.emo});
 const GLOBAL_MULTI=['sh','ch','th','ck','ng','wh','qu','ee','ea','oo','ai','ay','ar','or','er','ir','ur','ou','ow','oi','oy','igh','oa','ie','au','aw','ew','ue','ui','ey','ph','kn','wr','gh'];
 const IRREG=['onion','pigeon','tomato','potato','open','mother','brother','love','some','come','done','none','the','was','are','one','once','two','who','what','have','give','live','said','says','eye','eyes','busy','people','friend','country'];
@@ -298,11 +300,23 @@ function pickVoice(){
     v=vs.slice().sort(function(x,y){return score(y)-score(x)})[0]}
   voice=v}
 try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+function sp(ss,u){try{ss.resume()}catch(e){}ss.speak(u)}
+let PLAYMUTE=true;try{PLAYMUTE=localStorage.getItem('ewmute')!=='0'}catch(e){}
+let SIL=null;
+function silentWav(){const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b);function ws(o,t){for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+  let bin='';const u8=new Uint8Array(b);for(let i=0;i<u8.length;i++)bin+=String.fromCharCode(u8[i]);return 'data:audio/wav;base64,'+btoa(bin)}
+function startSil(){
+  if(!PLAYMUTE)return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{if(!SIL){SIL=new Audio(silentWav());SIL.loop=true}
+    if(SIL.paused){const pr=SIL.play();if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}}
 let ttsOk=false;
 function unlock(){
+  startSil();
   try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}
   if(ttsOk)return;ttsOk=true;
-  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  try{const u=new SpeechSynthesisUtterance('a');u.volume=0;speechSynthesis.speak(u)}catch(e){}
   try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
   pickVoice()}
 ['touchstart','pointerdown','click'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});
@@ -313,14 +327,14 @@ function say(t){
     const u=new SpeechSynthesisUtterance(t);
     u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.85;u.volume=1;
     window._u=u;
-    if(busy)setTimeout(function(){ss.speak(u)},90);else ss.speak(u);
+    if(busy)setTimeout(function(){sp(ss,u)},90);else sp(ss,u);
   }catch(e){}}
 let FX=true;try{FX=localStorage.getItem('ewfx')!=='0'}catch(e){}
 const CHEER=['Correct!','Excellent!','Great job!','Well done!','Super!','Yes!'];
 function pickR(a){return a[Math.floor(Math.random()*a.length)]}
 function sayQ(list){
   try{const ss=speechSynthesis;pickVoice();const busy=ss.speaking||ss.pending;if(busy)ss.cancel();
-    const go=function(){window._q=list.map(function(t){const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.85;u.volume=1;return u});window._q.forEach(function(u){ss.speak(u)})};
+    const go=function(){window._q=list.map(function(t){const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=0.85;u.volume=1;return u});window._q.forEach(function(u){sp(ss,u)})};
     if(busy)setTimeout(go,90);else go()}catch(e){}}
 function fx(list,word){sayQ((FX?list:[]).concat(word?[word]:[]))}
 let AC;function tone(f,d,t){t=t||0;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.15,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+t+d);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
@@ -430,6 +444,12 @@ readPic:{icon:'👀',name:'Прочитай и найди картинку',desc
     const opts=shuffle([w].concat(d));
     box.append(h('div',{class:'prompt'},h('div',{class:'word'},w.en.toLowerCase()),spk(w.say),h('div',{class:'hint'},'Прочитай слово. Какая это картинка?')),
       choices(opts,function(o){return o.emo},w,done,'emo'))}},
+readTr:{icon:'📖',name:'Прочитай и переведи',desc:'Прочитай слово и выбери перевод',
+  select:function(c){return pick(c.words.filter(function(w){return !!w.ru}),10)},
+  render:function(w,box,c,done){
+    const opts=shuffle([w].concat(distractors(w,c.words,POOL,3,function(x){return x.ru},function(x){return !!x.ru})));
+    box.append(h('div',{class:'prompt'},h('div',{class:'word'},w.en.toLowerCase()),spk(w.say),h('div',{class:'hint'},'Прочитай слово. Что оно значит?')),
+      choices(opts,function(o){return o.ru},w,done))}},
 readCheck:{icon:'👁️',name:'Прочитай и проверь',desc:'Читай про себя, потом проверь',
   select:function(c){return pick(c.words,10)},
   render:function(w,box,c,done){
@@ -554,29 +574,34 @@ function showHistory(){
     box.append(h('div',{class:'row'},h('div',{class:'em'},M?M.icon:'•'),h('b',{},(M?M.name:e.m)+(e.n?' · '+e.n:'')),h('span',{},d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · '+e.ok+'/'+e.tr+' · ⭐'+e.st)))});
   mount.apply(null,kids);
 }
-const DEFRD=['s','a','t','p','i','n','d','o','g','r','e','m'];
+const DEFRD=['s','a','t','p','i','n'];
 const LETORDER=['b','d','ck','k','q','f','j','z','c','x','l','w','v','u','y','h','s','a','t','p','i','n','o','g','r','e','m'];
 const COMBOS=['sh','ch','th','ng','wh','qu','ee','ea','oo','ai','ay','ar','or','er','ir','ur','ou','ow','oi','oy','igh'];
 const MAGIC=['a_e','i_e','o_e','u_e'];
-const GROUPS=[['b','d'],['ck','k','q'],['f'],['j','z'],['c','k','x','q'],['l','w','v','b','u'],['y','h'],['s','a','t','p','i','n','d','o','g','r','e','m']];
+const GROUPS=[['b','d'],['ck','k','q'],['f'],['j','z'],['c','k','x','q'],['l','w','v','b','u'],['y','h'],['s','a','t'],['p','i','n'],['d','o','g'],['r','e','m']];
 function getRd(){if(!P.rd)P.rd={sel:DEFRD.slice(),custom:[]};return P.rd}
 function showReadSet(){
   curSession++;
-  const rd=getRd(),chips=new Map(),info=h('div');
+  const rd=getRd(),chips=new Map(),info=h('div'),gbtn=[],fbtn=[];
+  if(rd.focus===undefined)rd.focus=null;
   function tog(t){const i=rd.sel.indexOf(t);if(i>=0)rd.sel.splice(i,1);else rd.sel.push(t);save();refresh()}
   function chip(t){const b=h('button',{class:'cp'},t);b.addEventListener('click',function(){tog(t)});chips.set(t,b);return b}
   function setMany(g,on){g.forEach(function(t){const i=rd.sel.indexOf(t);if(on){if(i<0)rd.sel.push(t)}else if(i>=0)rd.sel.splice(i,1)});save();refresh()}
   function refresh(){
     chips.forEach(function(b,t){b.classList.toggle('on',rd.sel.indexOf(t)>=0)});
-    const ws=POOL.filter(function(w){return decodable(w.en,new Set(rd.sel))});
+    gbtn.forEach(function(b,i){b.classList.toggle('on',GROUPS[i].every(function(t){return rd.sel.indexOf(t)>=0}))});
+    fbtn.forEach(function(b,i){b.classList.toggle('on',rd.focus===i)});
+    let ws=POOL.filter(function(w){return decodable(w.en,new Set(rd.sel))});
+    if(rd.focus!==null&&GROUPS[rd.focus]){const f=GROUPS[rd.focus];ws=ws.filter(function(w){const lo=w.en.toLowerCase();return f.some(function(t){return lo.indexOf(t)>=0})})}
     const ctx={words:ws,name:'Чтение по буквам',back:showReadSet};
-    const kids=[h('h3',{class:'sec'},'Подходящих слов: '+ws.length+' (с картинками: '+ws.filter(function(w){return w.emo}).length+')')];
-    if(!ws.length)kids.push(h('p',{class:'msg'},'Для выбранных букв пока нет слов. Отметь ещё несколько букв, например гласные a, e, i, o, u.'));
+    const kids=[h('h3',{class:'sec'},'Подходящих слов: '+ws.length+(rd.focus!==null?' (с буквами набора '+GROUPS[rd.focus].join(' ')+')':''))];
+    if(!ws.length)kids.push(h('p',{class:'msg'},'Для выбранных букв пока нет слов. Отметь ещё набор: слова из одних согласных или из одной гласной бывают редко.'));
     else{
-      kids.push(h('div',{class:'modes'},modeBtn('readPic',ctx),modeBtn('readCheck',ctx),modeBtn('build',ctx)));
-      kids.push(h('details',{},h('summary',{},'📋 Слова для чтения (нажми — услышишь)'),ws.slice(0,250).map(function(w){return h('button',{class:'row',onclick:function(){say(w.say)}},h('div',{class:'em'},w.emo||'•'),h('b',{},w.en.toLowerCase()),h('span',{},w.ru||''),h('span',{},'🔊'))})))}
+      kids.push(h('div',{class:'modes'},modeBtn('readTr',ctx),modeBtn('readPic',ctx),modeBtn('readCheck',ctx),modeBtn('build',ctx)));
+      kids.push(h('details',{},h('summary',{},'📋 Слова для чтения (нажми — услышишь)'),ws.slice(0,300).map(function(w){return h('button',{class:'row',onclick:function(){say(w.say)}},h('div',{class:'em'},w.emo||'•'),h('b',{},w.en.toLowerCase()),h('span',{},w.ru||''),h('span',{},'🔊'))})))}
     info.replaceChildren.apply(info,kids)}
-  const groups=GROUPS.map(function(g){return h('button',{class:'small',onclick:function(){setMany(g,!g.every(function(t){return rd.sel.indexOf(t)>=0}))}},g.join(' '))});
+  const groups=GROUPS.map(function(g){const b=h('button',{class:'small',onclick:function(){setMany(g,!g.every(function(t){return rd.sel.indexOf(t)>=0}))}},g.join(' '));gbtn.push(b);return b});
+  const focus=GROUPS.map(function(g,i){const b=h('button',{class:'small',onclick:function(){rd.focus=(rd.focus===i?null:i);if(rd.focus!==null)g.forEach(function(t){if(rd.sel.indexOf(t)<0)rd.sel.push(t)});save();refresh()}},g.join(' '));fbtn.push(b);return b});
   const custom=rd.custom.map(function(t){return h('span',{class:'cust'},chip(t),h('button',{class:'cx',onclick:function(){rd.custom=rd.custom.filter(function(x){return x!==t});const i=rd.sel.indexOf(t);if(i>=0)rd.sel.splice(i,1);save();showReadSet()}},'×'))});
   const inp=h('input',{class:'inp',type:'text',placeholder:'например: ph, kn',maxlength:'16',autocapitalize:'none',autocorrect:'off',spellcheck:'false'});
   const addBtn=h('button',{class:'small',onclick:function(){
@@ -584,15 +609,18 @@ function showReadSet(){
     if(!toks.length){inp.focus();return}
     toks.forEach(function(t){rd.custom.push(t);rd.sel.push(t)});save();showReadSet()}},'➕ Добавить');
   mount(topbar(showReading,''),
-    h('div',{class:'thead'},h('div',{class:'big-emo'},'📚'),h('h1',{},'Слова по буквам'),h('div',{class:'mut'},'Отметь буквы и звуки, которые вы уже прошли. Слова подберутся только из них.')),
-    h('h3',{class:'sec'},'Быстрый выбор'),
-    h('div',{class:'chipgrid'},groups,h('button',{class:'small',onclick:function(){setMany(LETORDER,true)}},'все буквы'),h('button',{class:'small',onclick:function(){rd.sel.length=0;save();refresh()}},'очистить')),
-    h('h3',{class:'sec'},'Буквы'),h('div',{class:'chipgrid'},LETORDER.map(chip)),
+    h('div',{class:'thead'},h('div',{class:'big-emo'},'📚'),h('h1',{},'Слова по буквам'),h('div',{class:'mut'},'Отметь, какие наборы уже пройдены. Слова подберутся только из них.')),
+    h('h3',{class:'sec'},'Пройденные наборы'),
+    h('div',{class:'chipgrid'},groups,h('button',{class:'small',onclick:function(){setMany(LETORDER,true)}},'все'),h('button',{class:'small',onclick:function(){rd.sel.length=0;rd.focus=null;save();refresh()}},'очистить')),
+    h('h3',{class:'sec'},'Тренировать слова с буквами набора'),
+    h('div',{class:'chipgrid'},focus),
+    h('p',{class:'hint'},'Покажет только слова, где есть буквы этого набора. Остальные отмеченные буквы тоже можно использовать. Нажми ещё раз, чтобы снять выбор.'),
+    info,
+    h('h3',{class:'sec'},'Тонкая настройка: буквы'),h('div',{class:'chipgrid'},LETORDER.map(chip)),
     h('h3',{class:'sec'},'Сочетания'),h('div',{class:'chipgrid'},COMBOS.map(chip)),
     h('h3',{class:'sec'},'Магическая e (a_e: cake)'),h('div',{class:'chipgrid'},MAGIC.map(chip)),
     h('h3',{class:'sec'},'Свои сочетания'),h('div',{class:'chipgrid'},custom),
-    h('div',{class:'addrow'},inp,addBtn),
-    info);
+    h('div',{class:'addrow'},inp,addBtn));
   refresh();
 }
 function showVoices(){
@@ -601,6 +629,9 @@ function showVoices(){
   const rows=vs.map(function(v){return h('button',{class:'row',onclick:function(){voiceName=v.name;try{localStorage.setItem('ewv',v.name)}catch(e){};voice=v;say('Hello! Apple, banana, elephant.');showVoices()}},h('b',{},v.name),h('span',{},v.lang),h('span',{},voice&&voice.name===v.name?'✅':'🔊'))});
   mount(topbar(showHome,'Голос'),
     h('button',{class:'mode',onclick:function(){FX=!FX;try{localStorage.setItem('ewfx',FX?'1':'0')}catch(e){};if(FX)fx(['Excellent!']);showVoices()}},h('div',{class:'mi'},'🗣️'),h('span',{},h('b',{},'Голосовые подсказки: '+(FX?'включены':'выключены')),h('small',{},'Correct! Excellent! Try again! Yes! No!'))),
+    h('button',{class:'mode',onclick:function(){PLAYMUTE=!PLAYMUTE;try{localStorage.setItem('ewmute',PLAYMUTE?'1':'0')}catch(e){};if(PLAYMUTE)startSil();else if(SIL)SIL.pause();showVoices()}},h('div',{class:'mi'},'🔔'),h('span',{},h('b',{},'Звук при беззвучном режиме: '+(PLAYMUTE?'вкл':'выкл')),h('small',{},'Экспериментально: пробует обойти кнопку без звука'))),
+    h('button',{class:'next',onclick:function(){ding();say('Hello! This is a test. Apple, banana, elephant.')}},'🔊 Проверить звук'),
+    h('p',{class:'hint'},('speechSynthesis' in window)?('Голосов найдено: '+vs.length+'. Сейчас используется: '+(voice?voice.name+' ('+voice.lang+')':'голос по умолчанию')+'.'):'На этом устройстве озвучка не поддерживается.'),
     h('p',{class:'hint'},'Нажми на голос, чтобы услышать его. Выбранный голос запомнится.'),
     vs.length?h('div',{class:'apanel'},rows):h('p',{class:'msg'},'Английские голоса не найдены. Скачай их: Настройки → Универсальный доступ → Устный контент → Голоса → English.'),
     h('p',{class:'hint'},'Лучше выбирать голоса с пометкой Enhanced или Premium (например, Samantha или Daniel): они звучат естественнее. Скачать их можно там же, в настройках телефона.'));
